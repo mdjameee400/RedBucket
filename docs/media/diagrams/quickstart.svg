@@ -1,0 +1,70 @@
+<svg viewBox="0 0 1120 190" width="1120" height="190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quick start flow: install dependencies, optional env setup, run Vite on port 3000, lint and build dist with unbundled assets">
+  <defs>
+    <filter id="qsDrop" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1A1A1A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <style>
+    @keyframes qsTravel {
+      0% { transform: translateX(0px); opacity: 0; }
+      8% { opacity: 1; }
+      92% { opacity: 1; }
+      100% { transform: translateX(876px); opacity: 0; }
+    }
+    .qs-pulse { animation: qsTravel 4.2s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .qs-pulse { animation: none !important; opacity: 0; }
+    }
+  </style>
+
+  <rect x="4" y="4" width="1112" height="182" rx="18" fill="#FAF6F0" stroke="#EFE3D6" stroke-width="1.5"/>
+
+  <!-- Connecting line + animated signal dot -->
+  <line x1="120" y1="95" x2="1000" y2="95" stroke="#EFE3D6" stroke-width="4" stroke-linecap="round"/>
+  <circle class="qs-pulse" cx="120" cy="95" r="6" fill="#F59E0B"/>
+
+  <!-- Step 1 -->
+  <g transform="translate(24, 46)" filter="url(#qsDrop)">
+    <rect width="196" height="98" rx="14" fill="#FFFFFF" stroke="#EFE3D6"/>
+    <rect width="196" height="8" rx="4" fill="#C8102E"/>
+    <text x="16" y="34" font-family="ui-monospace, monospace" font-size="11" font-weight="800" fill="#C8102E">01 · INSTALL</text>
+    <text x="16" y="56" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#1A1A1A">npm install</text>
+    <text x="16" y="76" font-family="system-ui, sans-serif" font-size="11" fill="#6E6A65">React 19 · Vite 8 · Tailwind v4</text>
+  </g>
+
+  <!-- Step 2 -->
+  <g transform="translate(244, 46)" filter="url(#qsDrop)">
+    <rect width="196" height="98" rx="14" fill="#FFFFFF" stroke="#EFE3D6"/>
+    <rect width="196" height="8" rx="4" fill="#F59E0B"/>
+    <text x="16" y="34" font-family="ui-monospace, monospace" font-size="11" font-weight="800" fill="#B45309">02 · OPTIONAL ENV</text>
+    <text x="16" y="56" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#1A1A1A">.env.example → .env</text>
+    <text x="16" y="76" font-family="system-ui, sans-serif" font-size="11" fill="#6E6A65">Ready offline without API keys</text>
+  </g>
+
+  <!-- Step 3 -->
+  <g transform="translate(464, 46)" filter="url(#qsDrop)">
+    <rect width="196" height="98" rx="14" fill="#1A1A1A"/>
+    <rect width="196" height="8" rx="4" fill="#C8102E"/>
+    <text x="16" y="34" font-family="ui-monospace, monospace" font-size="11" font-weight="800" fill="#FBBF24">03 · DEV SERVER</text>
+    <text x="16" y="56" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">npm run dev</text>
+    <text x="16" y="76" font-family="ui-monospace, monospace" font-size="11" fill="#6EE7B7">http://localhost:3000</text>
+  </g>
+
+  <!-- Step 4 -->
+  <g transform="translate(684, 46)" filter="url(#qsDrop)">
+    <rect width="196" height="98" rx="14" fill="#FFFFFF" stroke="#EFE3D6"/>
+    <rect width="196" height="8" rx="4" fill="#1E8E4E"/>
+    <text x="16" y="34" font-family="ui-monospace, monospace" font-size="11" font-weight="800" fill="#1E8E4E">04 · TYPECHECK</text>
+    <text x="16" y="56" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#1A1A1A">npm run lint</text>
+    <text x="16" y="76" font-family="system-ui, sans-serif" font-size="11" fill="#6E6A65">Strict tsc --noEmit pass</text>
+  </g>
+
+  <!-- Step 5 -->
+  <g transform="translate(904, 46)" filter="url(#qsDrop)">
+    <rect width="192" height="98" rx="14" fill="#FFFFFF" stroke="#EFE3D6"/>
+    <rect width="192" height="8" rx="4" fill="#C8102E"/>
+    <text x="16" y="34" font-family="ui-monospace, monospace" font-size="11" font-weight="800" fill="#C8102E">05 · PRODUCTION</text>
+    <text x="16" y="56" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#1A1A1A">npm run build</text>
+    <text x="16" y="76" font-family="system-ui, sans-serif" font-size="11" fill="#6E6A65">dist/ + src/assets copy</text>
+  </g>
+</svg>

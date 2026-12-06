@@ -1,0 +1,172 @@
+<svg viewBox="0 0 1200 300" width="1200" height="300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated tour of RedBucket customer ordering and ERP kitchen workflow">
+  <defs>
+    <linearGradient id="tourBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF6F0"/>
+      <stop offset="100%" stop-color="#FFF4EA"/>
+    </linearGradient>
+    <filter id="cardDrop" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1A1A1A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <style>
+    @keyframes scanStep1 {
+      0%, 22% { opacity: 1; stroke-width: 2.5; }
+      26%, 100% { opacity: 0.25; stroke-width: 1.2; }
+    }
+    @keyframes scanStep2 {
+      0%, 24% { opacity: 0.25; stroke-width: 1.2; }
+      26%, 48% { opacity: 1; stroke-width: 2.5; }
+      52%, 100% { opacity: 0.25; stroke-width: 1.2; }
+    }
+    @keyframes scanStep3 {
+      0%, 50% { opacity: 0.25; stroke-width: 1.2; }
+      52%, 74% { opacity: 1; stroke-width: 2.5; }
+      78%, 100% { opacity: 0.25; stroke-width: 1.2; }
+    }
+    @keyframes scanStep4 {
+      0%, 76% { opacity: 0.25; stroke-width: 1.2; }
+      78%, 97% { opacity: 1; stroke-width: 2.5; }
+      100% { opacity: 0.25; stroke-width: 1.2; }
+    }
+    @keyframes arrowSlide {
+      0%, 100% { transform: translateX(0px); opacity: 0.55; }
+      50% { transform: translateX(5px); opacity: 1; }
+    }
+    .hl-1 { animation: scanStep1 8s ease-in-out infinite; }
+    .hl-2 { animation: scanStep2 8s ease-in-out infinite; }
+    .hl-3 { animation: scanStep3 8s ease-in-out infinite; }
+    .hl-4 { animation: scanStep4 8s ease-in-out infinite; }
+    .arr-pulse { animation: arrowSlide 1.6s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .hl-1, .hl-2, .hl-3, .hl-4, .arr-pulse { animation: none !important; opacity: 1; }
+    }
+  </style>
+
+  <rect x="4" y="4" width="1192" height="292" rx="22" fill="url(#tourBg)" stroke="#EFE3D6" stroke-width="1.5"/>
+
+  <!-- Header label -->
+  <text x="32" y="34" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1.4" fill="#C8102E">INTERACTIVE JOURNEY TOUR</text>
+  <text x="235" y="34" font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="#6E6A65">Preloader &amp; Storefront → Customization &amp; Checkout → Live Courier Tracker → ERP &amp; KDS Console</text>
+
+  <!-- Step 1: Preloader & Storefront -->
+  <g transform="translate(28, 52)" filter="url(#cardDrop)">
+    <rect width="252" height="222" rx="16" fill="#FFFFFF"/>
+    <rect class="hl-1" width="252" height="222" rx="16" stroke="#C8102E"/>
+    <rect x="12" y="12" width="228" height="72" rx="10" fill="#C8102E"/>
+    <text x="24" y="36" font-family="Impact, 'Arial Black', sans-serif" font-style="italic" font-size="18" fill="#FFFFFF">CRISPY. JUICY.</text>
+    <text x="24" y="54" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#FDE68A">4-Slide Hero · Live Search</text>
+    <rect x="24" y="62" width="64" height="14" rx="7" fill="#F59E0B"/>
+    <text x="56" y="72" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800" fill="#1A1A1A">Order Now</text>
+
+    <rect x="12" y="94" width="108" height="58" rx="10" fill="#FAF6F0" stroke="#EFE3D6"/>
+    <rect x="18" y="100" width="54" height="13" rx="6.5" fill="#C8102E"/>
+    <text x="45" y="109" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" font-weight="800" fill="#FFFFFF">BESTSELLER</text>
+    <text x="18" y="129" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#1A1A1A">8 Pcs Bucket</text>
+    <text x="18" y="143" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" fill="#C8102E">$24.99</text>
+
+    <rect x="132" y="94" width="108" height="58" rx="10" fill="#FAF6F0" stroke="#EFE3D6"/>
+    <rect x="138" y="100" width="48" height="13" rx="6.5" fill="#F59E0B"/>
+    <text x="162" y="109" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" font-weight="800" fill="#1A1A1A">POPULAR</text>
+    <text x="138" y="129" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#1A1A1A">Zinger Combo</text>
+    <text x="138" y="143" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" fill="#C8102E">$9.99</text>
+
+    <text x="14" y="178" font-family="system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#1A1A1A">1. Browse Storefront</text>
+    <text x="14" y="196" font-family="system-ui, sans-serif" font-size="10.5" fill="#6E6A65">1.5s crimson preloader, 7 categories,</text>
+    <text x="14" y="210" font-family="system-ui, sans-serif" font-size="10.5" fill="#6E6A65">price &amp; rating filters, favorites.</text>
+  </g>
+
+  <!-- Arrow 1 -->
+  <path class="arr-pulse" d="M288 163 L306 163 M300 157 L307 163 L300 169" stroke="#C8102E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 2: Customize & Checkout -->
+  <g transform="translate(316, 52)" filter="url(#cardDrop)">
+    <rect width="252" height="222" rx="16" fill="#FFFFFF"/>
+    <rect class="hl-2" width="252" height="222" rx="16" stroke="#F59E0B"/>
+    <text x="14" y="28" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#1A1A1A">Customize Spice &amp; Add-ons</text>
+    <rect x="14" y="38" width="68" height="22" rx="8" fill="#FAF6F0" stroke="#EFE3D6"/>
+    <text x="48" y="53" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#6E6A65">Mild</text>
+    <rect x="88" y="38" width="68" height="22" rx="8" fill="#FDEBEC" stroke="#C8102E"/>
+    <text x="122" y="53" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#C8102E">Hot ✓</text>
+    <rect x="162" y="38" width="76" height="22" rx="8" fill="#FAF6F0" stroke="#EFE3D6"/>
+    <text x="200" y="53" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#6E6A65">Extra Hot</text>
+
+    <rect x="14" y="70" width="224" height="36" rx="10" fill="#FFF4EA" stroke="#EFE3D6"/>
+    <text x="24" y="86" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#1A1A1A">+ Extra garlic dip · + Aged cheddar</text>
+    <text x="24" y="99" font-family="ui-monospace, monospace" font-size="9.5" fill="#6E6A65">VISA • Apple Pay • PayPal • COD</text>
+
+    <rect x="14" y="116" width="224" height="34" rx="10" fill="#1A1A1A"/>
+    <text x="126" y="137" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF">Confirm &amp; Pay · $29.98</text>
+
+    <text x="14" y="178" font-family="system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#1A1A1A">2. Customize &amp; Checkout</text>
+    <text x="14" y="196" font-family="system-ui, sans-serif" font-size="10.5" fill="#6E6A65">Drawer on desktop (&gt;=768px) or full</text>
+    <text x="14" y="210" font-family="system-ui, sans-serif" font-size="10.5" fill="#6E6A65">screen on mobile (&lt;768px) synced live.</text>
+  </g>
+
+  <!-- Arrow 2 -->
+  <path class="arr-pulse" d="M576 163 L594 163 M588 157 L595 163 L588 169" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 3: Track Order -->
+  <g transform="translate(604, 52)" filter="url(#cardDrop)">
+    <rect width="252" height="222" rx="16" fill="#FFFFFF"/>
+    <rect class="hl-3" width="252" height="222" rx="16" stroke="#1E8E4E"/>
+    <circle cx="126" cy="48" r="28" fill="#D1FAE5"/>
+    <text x="126" y="55" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24">🛵</text>
+    <text x="126" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#1A1A1A">Order #1042 · On the Way</text>
+    <text x="126" y="107" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#1E8E4E">RB-1042-8492 · ETA 10–15 min</text>
+
+    <!-- Mini pipeline -->
+    <g transform="translate(22, 124)">
+      <line x1="8" y1="8" x2="200" y2="8" stroke="#EFE3D6" stroke-width="4" stroke-linecap="round"/>
+      <line x1="8" y1="8" x2="136" y2="8" stroke="#1E8E4E" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="8" cy="8" r="6" fill="#1E8E4E"/>
+      <circle cx="72" cy="8" r="6" fill="#1E8E4E"/>
+      <circle cx="136" cy="8" r="6" fill="#F59E0B"/>
+      <circle cx="200" cy="8" r="6" fill="#EFE3D6"/>
+      <text x="104" y="25" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#6E6A65">Pending → Prep → Ready → Delivered</text>
+    </g>
+
+    <text x="14" y="178" font-family="system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#1A1A1A">3. Live Order Tracking</text>
+    <text x="14" y="196" font-family="system-ui, sans-serif" font-size="10.5" fill="#6E6A65">Courier illustration, order switcher</text>
+    <text x="14" y="210" font-family="system-ui, sans-serif" font-size="10.5" fill="#6E6A65">pills, ETA updates synced from KDS.</text>
+  </g>
+
+  <!-- Arrow 3 -->
+  <path class="arr-pulse" d="M864 163 L882 163 M876 157 L883 163 L876 169" stroke="#1E8E4E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 4: ERP & KDS Portal -->
+  <g transform="translate(892, 52)" filter="url(#cardDrop)">
+    <rect width="280" height="222" rx="16" fill="#1A1A1A"/>
+    <rect class="hl-4" width="280" height="222" rx="16" stroke="#F59E0B"/>
+
+    <!-- Sidebar -->
+    <rect x="12" y="12" width="70" height="142" rx="10" fill="#272220"/>
+    <text x="20" y="30" font-family="Impact, sans-serif" font-style="italic" font-size="11.5" fill="#F59E0B">RedBucket</text>
+    <rect x="18" y="42" width="58" height="16" rx="5" fill="#C8102E"/>
+    <text x="24" y="53" font-family="system-ui, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">KDS Board</text>
+    <text x="24" y="72" font-family="system-ui, sans-serif" font-size="8.5" fill="#B8AEA5">Overview</text>
+    <text x="24" y="88" font-family="system-ui, sans-serif" font-size="8.5" fill="#B8AEA5">Menu &amp; $</text>
+    <text x="24" y="104" font-family="system-ui, sans-serif" font-size="8.5" fill="#B8AEA5">Inventory</text>
+    <text x="24" y="120" font-family="system-ui, sans-serif" font-size="8.5" fill="#B8AEA5">Staff</text>
+
+    <!-- KDS Cards -->
+    <rect x="92" y="12" width="176" height="44" rx="9" fill="#2A2422" stroke="#3E3632"/>
+    <text x="102" y="29" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#FAF6F0">#1042 · Amina R.</text>
+    <rect x="200" y="20" width="60" height="18" rx="9" fill="#C8102E"/>
+    <text x="230" y="32" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="800" fill="#FFFFFF">→ Ready</text>
+    <text x="102" y="45" font-family="ui-monospace, monospace" font-size="8.5" fill="#FBBF24">Delivery · $29.97</text>
+
+    <rect x="92" y="64" width="176" height="42" rx="9" fill="#2A2422" stroke="#3E3632"/>
+    <text x="102" y="81" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#FAF6F0">Skin-On Fries: 22/80 kg</text>
+    <rect x="102" y="88" width="150" height="6" rx="3" fill="#3E3632"/>
+    <rect x="102" y="88" width="44" height="6" rx="3" fill="#C8102E"/>
+
+    <rect x="92" y="114" width="176" height="40" rx="9" fill="#2A2422" stroke="#3E3632"/>
+    <text x="102" y="131" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#FAF6F0">Quick Entry: 3 Role Presets</text>
+    <text x="102" y="144" font-family="system-ui, sans-serif" font-size="8.5" fill="#6EE7B7">Manager · Chef · Cashier</text>
+
+    <text x="14" y="178" font-family="system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#FFFFFF">4. Staff ERP &amp; Kitchen KDS</text>
+    <text x="14" y="196" font-family="system-ui, sans-serif" font-size="10.5" fill="#CFC4BA">5 tabs: KPIs, 4-col Kanban KDS, live</text>
+    <text x="14" y="210" font-family="system-ui, sans-serif" font-size="10.5" fill="#CFC4BA">pricing/stock toggles, inventory &amp; shifts.</text>
+  </g>
+</svg>
