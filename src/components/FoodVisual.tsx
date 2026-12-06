@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { VisualKind } from '../types/redbucket';
 
 interface FoodVisualProps {
@@ -101,6 +101,10 @@ export const FoodVisual: React.FC<FoodVisualProps> = ({
   className = '',
 }) => {
   const [errored, setErrored] = useState(false);
+
+  useEffect(() => {
+    setErrored(false);
+  }, [image]);
 
   if (image && !errored) {
     return (

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { ArrowLeft, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { DELIVERY_FEE, PAYMENT_METHODS } from '../data/mockData';
 import { useRedBucket } from '../context/RedBucketContext';
@@ -21,22 +21,12 @@ export const CartPanel: React.FC = () => {
   } = useRedBucket();
 
   const isMobileFullView = view === 'cart';
-
-  useEffect(() => {
-    if (!isMobileFullView && !cartOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeCart();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isMobileFullView, cartOpen, closeCart]);
-
   if (!isMobileFullView && !cartOpen) return null;
 
   const content = (
-    <div className="flex flex-col h-full min-h-0 bg-[#FAF6F0]">
+    <div className="flex flex-col h-full bg-[#FAF6F0]">
       {/* Header */}
-      <div className="px-4 sm:px-5 py-3.5 sm:py-4 bg-white border-b border-[#EFE3D6] flex items-center justify-between shrink-0">
+      <div className="px-5 py-4 bg-white border-b border-[#EFE3D6] flex items-center justify-between shrink-0">
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -58,7 +48,7 @@ export const CartPanel: React.FC = () => {
       </div>
 
       {/* Body */}
-      <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+      <div className="flex-1 overflow-y-auto p-5 space-y-4">
         {cart.length === 0 ? (
           <div className="bg-white rounded-3xl p-8 text-center shadow-warm border border-[#EFE3D6] mt-6">
             <div className="w-14 h-14 rounded-2xl bg-[#FAF6F0] text-[#C8102E] flex items-center justify-center mx-auto mb-3">
@@ -83,8 +73,8 @@ export const CartPanel: React.FC = () => {
           <>
             <div className="bg-white rounded-2xl shadow-warm border border-[#EFE3D6] divide-y divide-[#EFE3D6]">
               {cart.map((line) => (
-                <div key={line.id} className="p-3 sm:p-4 flex items-center gap-3 sm:gap-3.5">
-                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden bg-[#FFF8F1] shrink-0">
+                <div key={line.id} className="p-4 flex items-center gap-3.5">
+                  <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#FFF8F1] shrink-0">
                     <FoodVisual
                       image={line.image}
                       visualKind={line.visualKind}
@@ -152,23 +142,23 @@ export const CartPanel: React.FC = () => {
                       key={method.id}
                       type="button"
                       onClick={() => setSelectedPaymentIndex(idx)}
-                      className={`w-full flex items-center justify-between gap-2 px-3 sm:px-3.5 py-2.5 rounded-xl border text-left text-xs sm:text-sm transition-colors cursor-pointer ${
+                      className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-left text-sm transition-colors cursor-pointer ${
                         selected
                           ? 'bg-[#FDEBEC] border-[#C8102E] text-[#1A1A1A] font-semibold'
                           : 'bg-[#FAF6F0]/60 border-[#EFE3D6] text-[#1A1A1A]'
                       }`}
                     >
-                      <span className="flex items-center gap-2.5 min-w-0">
+                      <span className="flex items-center gap-2.5">
                         <span
-                          className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                          className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
                             selected ? 'border-[#C8102E]' : 'border-[#6E6A65]'
                           }`}
                         >
                           {selected && <span className="w-2 h-2 rounded-full bg-[#C8102E]" />}
                         </span>
-                        <span className="truncate">{method.label}</span>
+                        <span>{method.label}</span>
                       </span>
-                      <span className="text-xs font-bold text-[#6E6A65] shrink-0">{method.tag}</span>
+                      <span className="text-xs font-bold text-[#6E6A65]">{method.tag}</span>
                     </button>
                   );
                 })}
@@ -196,7 +186,7 @@ export const CartPanel: React.FC = () => {
 
       {/* Footer CTA */}
       {cart.length > 0 && (
-        <div className="p-4 sm:p-5 bg-white border-t border-[#EFE3D6] shrink-0 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="p-4 sm:p-5 bg-white border-t border-[#EFE3D6] shrink-0">
           <button
             type="button"
             onClick={() => placeOrder('Chicken Lover')}
@@ -211,9 +201,7 @@ export const CartPanel: React.FC = () => {
 
   if (isMobileFullView) {
     return (
-      <div className="h-[100dvh] min-h-screen bg-[#FAF6F0] max-w-xl mx-auto overflow-hidden flex flex-col">
-        {content}
-      </div>
+      <div className="min-h-screen bg-[#FAF6F0] max-w-xl mx-auto pb-28">{content}</div>
     );
   }
 

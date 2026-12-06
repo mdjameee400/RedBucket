@@ -139,7 +139,7 @@ export const TrackOrderView: React.FC = () => {
                 d="M32 84 C32 74 44 72 52 76 L68 76 L72 58 L84 58 L87 78 C92 80 94 86 90 88 L35 88 Z"
                 fill="#F59E0B"
               />
-              <path d="M56 72 L70 72 L72 62 L58 62 Z" fill="#1F2937" rx="3" />
+              <path d="M56 72 L70 72 L72 62 L58 62 Z" fill="#1F2937" />
               {/* Delivery Box */}
               <rect x="24" y="48" width="26" height="24" rx="5" fill="#C8102E" />
               <circle cx="37" cy="60" r="6" fill="#FDE68A" />

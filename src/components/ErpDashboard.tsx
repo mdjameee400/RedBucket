@@ -574,14 +574,24 @@ export const ErpDashboard: React.FC = () => {
                       <td className="py-3 px-4 text-[#6E6A65]">{item.cat}</td>
                       <td className="py-3 px-4">
                         <input
+                          key={`${item.id}-${item.price}`}
                           type="number"
                           step="0.01"
                           min="0.50"
-                          value={item.price}
+                          defaultValue={item.price.toFixed(2)}
                           aria-label={`Price for ${item.name}`}
-                          onChange={(e) => {
+                          onBlur={(e) => {
                             const val = parseFloat(e.target.value);
-                            if (!Number.isNaN(val)) updateMenuPrice(item.id, val);
+                            if (!Number.isNaN(val) && Math.abs(val - item.price) > 0.001) {
+                              updateMenuPrice(item.id, val);
+                            } else {
+                              e.target.value = item.price.toFixed(2);
+                            }
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter') {
+                              (e.target as HTMLInputElement).blur();
+                            }
                           }}
                           className="w-24 px-2.5 py-1.5 rounded-lg border border-[#EFE3D6] bg-[#FAF6F0] text-sm font-bold tabular-nums outline-none focus:border-[#C8102E]"
                         />

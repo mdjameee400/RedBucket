@@ -4,6 +4,7 @@ import { useRedBucket } from '../context/RedBucketContext';
 
 export const StorefrontHeader: React.FC = () => {
   const {
+    view,
     cartCount,
     openCart,
     navigate,
@@ -27,10 +28,14 @@ export const StorefrontHeader: React.FC = () => {
   ).length;
 
   const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+    if (view !== 'home') {
+      navigate('home');
+      window.setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+      return;
     }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (

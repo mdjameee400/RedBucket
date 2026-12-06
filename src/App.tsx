@@ -16,6 +16,7 @@ import {
 } from './components/SecondaryViews';
 import { ErpLoginView } from './components/ErpLoginView';
 import { ErpDashboard } from './components/ErpDashboard';
+import { Preloader } from './components/Preloader';
 
 const RedBucketShell: React.FC = () => {
   const { view, toast } = useRedBucket();
@@ -79,6 +80,7 @@ const RedBucketShell: React.FC = () => {
 
   return (
     <>
+      <Preloader />
       {renderMainView()}
       {view !== 'item' && <ItemCustomizationPanel />}
       {view !== 'cart' && <CartPanel />}
