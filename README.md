@@ -38,6 +38,43 @@ RedBucket adapts its navigation, container behavior, and layout density across v
 
 ---
 
+## Web Interface Layout
+
+```text
+MOBILE & TABLET (< 860px)                 LAPTOP & PC (>= 860px)
+┌───────────────────────────┐             ┌────────────────────────────────────────────────────┐
+│ [≡] Hello! RedBucket [🔔][🛍]│             │ RedBucket    Menu  Offers  Craft  Locations  [Cart][ERP]│
+│ [Search buckets...]  [⚙] │             ├──────────────────────────┬─────────────────────────┤
+│ ┌───────────────────────┐ │             │ CRISPY. JUICY.           │                         │
+│ │ CRISPY. JUICY. [Img]  │ │             │ IRRESISTIBLE.            │   [Hero Chicken Bucket] │
+│ │ [Order Now →]   ••••  │ │             │ [Order Now →] [Menu]     │                         │
+│ └───────────────────────┘ │             ├──────────────────────────┴─────────────────────────┤
+│ (All)(Buckets)(Burgers)...│             │ [All] [Buckets] [Burgers] [Snacks] [Sides] [Drinks]│
+│ ┌──────────┐ ┌──────────┐ │             │ ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐        │
+│ │BESTSELLER│ │ POPULAR  │ │             │ │ Combo1 │ │ Combo2 │ │ Combo3 │ │ Combo4 │  [+]   │
+│ │  [Photo] │ │  [Photo] │ │             │ └────────┘ └────────┘ └────────┘ └────────┘        │
+│ │ $24.99 + │ │ $9.99  + │ │             │ [30% OFF Offer] · [Craft & Reviews] · [Locations]  │
+│ └──────────┘ └──────────┘ │             └────────────────────────────────────────────────────┘
+│ [Home][Menu](Orders)[Of][Pr]            * Slide-over drawers for Item Customization & Cart *
+└───────────────────────────┘
+
+STAFF ERP PORTAL (>= 640px Left Sidebar)
+┌──────────────┬───────────────────────────────────────────────────────────────┐
+│ RedBucket    │ OVERVIEW / ORDERS & KDS / MENU / INVENTORY / STAFF            │
+│──────────────┼───────────────────────────────────────────────────────────────┤
+│ • Overview   │ ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐       │
+│ • Orders KDS │ │ Orders │ │Revenue │ │ Queue  │ │  Prep  │ │ Alerts │       │
+│ • Menu/Price │ └────────┘ └────────┘ └────────┘ └────────┘ └────────┘       │
+│ • Inventory  │ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐           │
+│ • Staff      │ │ Pending #1042│ │ Preparing    │ │ Ready #1039  │           │
+│──────────────│ │ [Vector Card]│ │ [Vector Card]│ │ [Vector Card]│           │
+│ Back to Shop │ │ ○──○──○──○   │ │ ●──●──○──○   │ │ ●──●──●──○   │           │
+│ Reset Demo   │ └──────────────┘ └──────────────┘ └──────────────┘           │
+└──────────────┴───────────────────────────────────────────────────────────────┘
+```
+
+---
+
 ## System & Component Architecture
 
 All customer and staff views share a single persistent client-side state store (`RedBucketContext`) backed by `localStorage` (`redbucket_app_state_v1`), enabling real-time synchronization between customer checkout and kitchen operations without a backend server.
