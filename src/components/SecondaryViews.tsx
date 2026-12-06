@@ -8,9 +8,9 @@ import {
   HelpCircle,
   Home,
   Info,
+  LogIn,
   MapPin,
   RotateCcw,
-  ShieldCheck,
   ShoppingBag,
   Tag,
   Truck,
@@ -287,8 +287,8 @@ export const AccountView: React.FC = () => {
     { icon: FileText, label: 'Order history & tracking', action: () => navigate('track') },
     { icon: Tag, label: 'Promo codes', action: () => showToast('CRISPY30 applied automatically on combos') },
     {
-      icon: ShieldCheck,
-      label: erpUser ? 'Open Staff ERP Dashboard' : 'Staff / ERP Portal Login',
+      icon: LogIn,
+      label: 'Login',
       action: () => navigate(erpUser ? 'erp' : 'login'),
     },
     { icon: RotateCcw, label: 'Reset Demo Data', action: () => resetDemoData() },
@@ -466,8 +466,8 @@ export const MobileNavigationDrawer: React.FC = () => {
     },
     { icon: User, label: 'My Account', action: () => navigate('account') },
     {
-      icon: ShieldCheck,
-      label: erpUser ? 'Open ERP Portal' : 'Staff / ERP Login',
+      icon: LogIn,
+      label: 'Login',
       action: () => navigate(erpUser ? 'erp' : 'login'),
     },
   ];
