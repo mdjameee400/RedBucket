@@ -43,18 +43,18 @@ export const StorefrontHeader: React.FC = () => {
             : 'bg-[#FAF6F0]/90 backdrop-blur-sm border-[#EFE3D6]'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 h-[72px] flex items-center justify-between gap-6 lg:gap-8">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 h-[72px] flex items-center justify-between gap-4 lg:gap-8">
           {/* Zone 1: Single Brand Wordmark */}
           <button
             type="button"
             onClick={() => navigate('home')}
-            className="font-display italic text-3xl text-[#C8102E] tracking-wide whitespace-nowrap shrink-0 cursor-pointer"
+            className="font-display italic text-2xl lg:text-3xl text-[#C8102E] tracking-wide whitespace-nowrap shrink-0 cursor-pointer"
           >
             RedBucket
           </button>
 
           {/* Zone 2: Concise Nav Links */}
-          <nav aria-label="Primary" className="flex items-center gap-5 lg:gap-7 text-sm font-semibold text-[#1A1A1A]">
+          <nav aria-label="Primary" className="flex items-center gap-4 lg:gap-7 text-xs lg:text-sm font-semibold text-[#1A1A1A]">
             <button
               type="button"
               onClick={() => scrollToSection('menu-section')}
@@ -122,7 +122,7 @@ export const StorefrontHeader: React.FC = () => {
       </div>
 
       {/* Mobile & Tablet Top App Header */}
-      <div className="min-[860px]:hidden px-4 pt-3 pb-1 max-w-3xl mx-auto">
+      <div className="min-[860px]:hidden px-3.5 sm:px-6 pt-3 pb-1 max-w-3xl mx-auto">
         <div className="flex justify-end mb-2">
           <button
             type="button"
@@ -133,21 +133,21 @@ export const StorefrontHeader: React.FC = () => {
           </button>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 min-[380px]:gap-3">
           <button
             type="button"
             onClick={() => setMobileDrawerOpen(true)}
             aria-label="Open navigation menu"
-            className="w-12 h-12 rounded-2xl bg-white shadow-warm flex items-center justify-center shrink-0 text-[#1A1A1A] active:scale-95 transition-transform cursor-pointer"
+            className="w-10 h-10 min-[380px]:w-11 min-[380px]:h-11 sm:w-12 sm:h-12 rounded-2xl bg-white shadow-warm flex items-center justify-center shrink-0 text-[#1A1A1A] active:scale-95 transition-transform cursor-pointer"
           >
             <Menu className="w-5 h-5" />
           </button>
 
           <div className="flex-1 min-w-0">
-            <div className="font-display italic text-[30px] leading-none text-[#C8102E] tracking-wide">
+            <div className="font-display italic text-[24px] min-[380px]:text-[28px] sm:text-[30px] leading-none text-[#C8102E] tracking-wide truncate">
               RedBucket
             </div>
-            <div className="text-[11px] text-[#6E6A65] truncate mt-0.5">
+            <div className="text-[10px] min-[380px]:text-[11px] text-[#6E6A65] truncate mt-0.5">
               Hot, crispy &amp; made fresh always.
             </div>
           </div>
@@ -162,9 +162,9 @@ export const StorefrontHeader: React.FC = () => {
               )
             }
             aria-label="Notifications"
-            className="relative w-12 h-12 rounded-2xl bg-white shadow-warm flex items-center justify-center shrink-0 text-[#1A1A1A] active:scale-95 transition-transform cursor-pointer"
+            className="relative w-10 h-10 min-[380px]:w-11 min-[380px]:h-11 sm:w-12 sm:h-12 rounded-2xl bg-white shadow-warm flex items-center justify-center shrink-0 text-[#1A1A1A] active:scale-95 transition-transform cursor-pointer"
           >
-            <Bell className="w-5 h-5" />
+            <Bell className="w-4 h-4 sm:w-5 sm:h-5" />
             <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#C8102E] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
               {Math.max(1, activeQueueCount)}
             </span>
@@ -174,9 +174,9 @@ export const StorefrontHeader: React.FC = () => {
             type="button"
             onClick={openCart}
             aria-label="Open shopping cart"
-            className="relative w-12 h-12 rounded-2xl bg-white shadow-warm flex items-center justify-center shrink-0 text-[#1A1A1A] active:scale-95 transition-transform cursor-pointer"
+            className="relative w-10 h-10 min-[380px]:w-11 min-[380px]:h-11 sm:w-12 sm:h-12 rounded-2xl bg-white shadow-warm flex items-center justify-center shrink-0 text-[#1A1A1A] active:scale-95 transition-transform cursor-pointer"
           >
-            <ShoppingBag className="w-5 h-5" />
+            <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
             {cartCount > 0 && (
               <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#C8102E] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
                 {cartCount}

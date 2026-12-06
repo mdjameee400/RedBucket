@@ -49,9 +49,9 @@ export const MenuSection: React.FC = () => {
     catId === 'All' ? menu.length : menu.filter((m) => m.cat === catId).length;
 
   return (
-    <section id="menu-section" className="max-w-7xl mx-auto px-4 min-[860px]:px-8 pt-5 min-[860px]:pt-10">
+    <section id="menu-section" className="max-w-7xl mx-auto px-3.5 sm:px-6 min-[860px]:px-8 pt-5 min-[860px]:pt-10">
       {/* Search Bar & Filter Trigger */}
-      <div className="max-w-3xl min-[860px]:max-w-none mx-auto flex items-center gap-2.5 lg:gap-4 mb-5 lg:mb-7">
+      <div className="max-w-3xl min-[860px]:max-w-none mx-auto flex items-center gap-2 sm:gap-3 lg:gap-4 mb-5 lg:mb-7">
         <label className="flex-1 flex items-center gap-3 bg-white rounded-full px-4 lg:px-5 h-12 lg:h-[52px] shadow-warm border border-[#EFE3D6]/80 focus-within:border-[#C8102E] transition-colors">
           <Search className="w-5 h-5 text-[#6E6A65] shrink-0" />
           <input
@@ -84,7 +84,7 @@ export const MenuSection: React.FC = () => {
 
       {/* Mobile & Tablet Circular Medallion Category Strip */}
       <div className="min-[860px]:hidden max-w-3xl mx-auto">
-        <div className="flex items-start gap-3 sm:gap-4 overflow-x-auto no-scrollbar pb-2">
+        <div className="flex items-start sm:justify-between gap-3 sm:gap-4 overflow-x-auto no-scrollbar pb-2">
           {CATEGORIES.map((cat) => {
             const active = category === cat.id;
             return (
@@ -166,7 +166,7 @@ export const MenuSection: React.FC = () => {
       </div>
 
       {/* Section Heading */}
-      <div className="max-w-3xl min-[860px]:max-w-none mx-auto flex items-center justify-between mt-6 min-[860px]:mt-8 mb-3 lg:mb-5">
+      <div className="max-w-3xl min-[860px]:max-w-none mx-auto flex items-center justify-between gap-3 mt-6 min-[860px]:mt-8 mb-3 lg:mb-5">
         <div>
           <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-[#1A1A1A]">
             {category === 'All' && !searchQuery
@@ -208,20 +208,20 @@ export const MenuSection: React.FC = () => {
           </button>
         </div>
       ) : (
-        <div className="max-w-3xl min-[860px]:max-w-none mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5 lg:gap-6">
+        <div className="max-w-3xl min-[860px]:max-w-none mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
           {filteredMenu.map((item) => {
             const isFav = favorites.includes(item.id);
             return (
               <article
                 key={item.id}
-                className={`group relative bg-white rounded-[24px] p-2.5 sm:p-3 lg:p-3.5 shadow-warm border border-[#EFE3D6] flex flex-col transition-all duration-200 overflow-hidden ${
+                className={`group relative bg-white rounded-[20px] sm:rounded-[24px] p-2 min-[380px]:p-2.5 sm:p-3 lg:p-3.5 shadow-warm border border-[#EFE3D6] flex flex-col transition-all duration-200 overflow-hidden ${
                   item.available
                     ? 'hover:-translate-y-1 hover:shadow-warm-lg hover:border-[#C8102E]/40'
                     : 'opacity-60'
                 }`}
               >
                 {/* Media Stage with Floating Badges */}
-                <div className="relative w-full aspect-[4/3] rounded-[18px] overflow-hidden bg-gradient-to-b from-[#FFF9F2] to-[#FCEEE0] mb-3">
+                <div className="relative w-full aspect-[4/3] rounded-[14px] sm:rounded-[18px] overflow-hidden bg-gradient-to-b from-[#FFF9F2] to-[#FCEEE0] mb-2.5 sm:mb-3">
                   <button
                     type="button"
                     disabled={!item.available}
@@ -241,17 +241,17 @@ export const MenuSection: React.FC = () => {
                   <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/40 via-black/10 to-transparent pointer-events-none" />
 
                   {/* Top-Left Promo Ribbon or Category */}
-                  <div className="absolute top-2.5 left-2.5 z-10 pointer-events-none">
+                  <div className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 z-10 max-w-[calc(100%-2.75rem)] pointer-events-none">
                     {item.tag ? (
                       <span
-                        className={`inline-flex items-center px-2.5 py-1 rounded-full text-[9px] sm:text-[10px] font-bold tracking-wider uppercase text-white shadow-sm ${
+                        className={`inline-flex items-center max-w-full truncate px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[8px] min-[380px]:text-[9px] sm:text-[10px] font-bold tracking-wider uppercase text-white shadow-sm ${
                           item.tag === 'POPULAR' ? 'bg-[#F59E0B]' : 'bg-[#C8102E]'
                         }`}
                       >
                         {item.tag}
                       </span>
                     ) : (
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/90 text-[#1A1A1A] backdrop-blur-sm shadow-sm">
+                      <span className="inline-flex items-center max-w-full truncate px-2 sm:px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold bg-white/90 text-[#1A1A1A] backdrop-blur-sm shadow-sm">
                         {item.cat}
                       </span>
                     )}
@@ -266,18 +266,18 @@ export const MenuSection: React.FC = () => {
                         ? `Remove ${item.name} from favorites`
                         : `Save ${item.name} to favorites`
                     }
-                    className="absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-white backdrop-blur-sm shadow-sm flex items-center justify-center transition-transform active:scale-90 cursor-pointer"
+                    className="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 z-10 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/90 hover:bg-white backdrop-blur-sm shadow-sm flex items-center justify-center transition-transform active:scale-90 cursor-pointer"
                   >
                     <Heart
-                      className={`w-4 h-4 ${
+                      className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${
                         isFav ? 'fill-[#C8102E] text-[#C8102E]' : 'text-[#1A1A1A]'
                       }`}
                     />
                   </button>
 
                   {/* Bottom-Left Floating Rating Pill */}
-                  <div className="absolute bottom-2.5 left-2.5 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-sm text-[10px] sm:text-[11px] font-bold text-[#1A1A1A] shadow-sm tabular-nums pointer-events-none">
-                    <Star className="w-3 h-3 fill-[#F59E0B] text-[#F59E0B] shrink-0" />
+                  <div className="absolute bottom-2 left-2 sm:bottom-2.5 sm:left-2.5 z-10 inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-sm text-[9px] min-[380px]:text-[10px] sm:text-[11px] font-bold text-[#1A1A1A] shadow-sm tabular-nums pointer-events-none">
+                    <Star className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-[#F59E0B] text-[#F59E0B] shrink-0" />
                     <span>{item.rating.toFixed(1)}</span>
                     <span className="text-[#6E6A65] font-medium">({item.reviews}+)</span>
                   </div>
@@ -288,12 +288,12 @@ export const MenuSection: React.FC = () => {
                   type="button"
                   disabled={!item.available}
                   onClick={() => openItemCustomization(item)}
-                  className="text-left flex-1 px-1 cursor-pointer disabled:cursor-not-allowed"
+                  className="text-left flex-1 px-0.5 sm:px-1 cursor-pointer disabled:cursor-not-allowed"
                 >
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#C8102E] mb-0.5">
+                  <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#C8102E] mb-0.5">
                     {item.cat}
                   </div>
-                  <h3 className="text-sm sm:text-[15px] font-bold text-[#1A1A1A] leading-snug line-clamp-1 group-hover:text-[#C8102E] transition-colors">
+                  <h3 className="text-[13px] min-[380px]:text-sm sm:text-[15px] font-bold text-[#1A1A1A] leading-snug line-clamp-2 sm:line-clamp-1 group-hover:text-[#C8102E] transition-colors">
                     {item.name}
                   </h3>
                   <p className="text-[11px] sm:text-xs text-[#6E6A65] mt-1 line-clamp-2 leading-relaxed">
@@ -302,18 +302,18 @@ export const MenuSection: React.FC = () => {
                 </button>
 
                 {/* Signature Ticket Divider + Price & Quick-Add */}
-                <div className="mt-3 pt-2.5 px-1 border-t border-dashed border-[#EFE3D6] flex items-center justify-between gap-2">
-                  <div>
-                    <div className="text-[10px] font-medium text-[#6E6A65] leading-none mb-0.5">
+                <div className="mt-2.5 sm:mt-3 pt-2 sm:pt-2.5 px-0.5 sm:px-1 border-t border-dashed border-[#EFE3D6] flex items-center justify-between gap-1.5 sm:gap-2">
+                  <div className="min-w-0">
+                    <div className="text-[9px] sm:text-[10px] font-medium text-[#6E6A65] leading-none mb-0.5">
                       Fresh batch
                     </div>
-                    <span className="text-base sm:text-lg font-bold text-[#1A1A1A] tabular-nums leading-none">
+                    <span className="text-sm min-[380px]:text-base sm:text-lg font-bold text-[#1A1A1A] tabular-nums leading-none">
                       ${item.price.toFixed(2)}
                     </span>
                   </div>
 
                   {item.available ? (
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 shrink-0">
                       <button
                         type="button"
                         onClick={() => openItemCustomization(item)}
@@ -325,13 +325,13 @@ export const MenuSection: React.FC = () => {
                         type="button"
                         onClick={() => quickAddToCart(item)}
                         aria-label={`Quick add ${item.name}`}
-                        className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#C8102E] hover:bg-[#D32F2F] text-white flex items-center justify-center shadow-warm active:scale-90 transition-all cursor-pointer"
+                        className="w-8 h-8 min-[380px]:w-9 min-[380px]:h-9 sm:w-10 sm:h-10 rounded-full bg-[#C8102E] hover:bg-[#D32F2F] text-white flex items-center justify-center shadow-warm active:scale-90 transition-all cursor-pointer"
                       >
-                        <Plus className="w-5 h-5" />
+                        <Plus className="w-4 h-4 sm:w-5 sm:h-5" />
                       </button>
                     </div>
                   ) : (
-                    <span className="text-xs font-bold text-[#C8102E] bg-[#FDEBEC] px-2.5 py-1 rounded-full">
+                    <span className="text-[10px] sm:text-xs font-bold text-[#C8102E] bg-[#FDEBEC] px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full whitespace-nowrap shrink-0">
                       Sold out
                     </span>
                   )}

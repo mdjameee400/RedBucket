@@ -15,15 +15,15 @@ export const HeroSection: React.FC = () => {
   };
 
   return (
-    <section className="max-w-7xl mx-auto px-4 min-[860px]:px-8 pt-3 min-[860px]:pt-8">
+    <section className="max-w-7xl mx-auto px-3.5 sm:px-6 min-[860px]:px-8 pt-3 min-[860px]:pt-8">
       {/* Desktop & Laptop Split Editorial Hero */}
       <div className="hidden min-[860px]:grid min-[860px]:grid-cols-12 gap-6 lg:gap-8 items-stretch rounded-3xl overflow-hidden bg-gradient-to-br from-[#8F0E1E] via-[#6B0814] to-[#2F0308] text-white shadow-warm-lg">
-        <div className="min-[860px]:col-span-6 p-8 lg:p-12 flex flex-col justify-between">
+        <div className="min-[860px]:col-span-6 p-7 lg:p-12 flex flex-col justify-between">
           <div>
             <div className="text-xs font-semibold tracking-[0.18em] uppercase text-[#FCD34D] mb-4">
               {slide.kicker} · {slide.badgeText}
             </div>
-            <h1 className="font-display text-5xl lg:text-6xl xl:text-7xl leading-[0.95] uppercase text-balance mb-5">
+            <h1 className="font-display text-[44px] lg:text-6xl xl:text-7xl leading-[0.95] uppercase text-balance mb-5">
               {slide.headlineLines.map((line, idx) => (
                 <span key={idx} className="block">
                   {line}
@@ -110,13 +110,13 @@ export const HeroSection: React.FC = () => {
             referrerPolicy="no-referrer"
             className="absolute inset-0 w-full h-full object-cover object-right opacity-90"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#3D040A] via-[#6B0814]/85 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#3D040A] via-[#6B0814]/90 sm:via-[#6B0814]/85 to-transparent" />
 
-          <div className="relative z-10 p-5 sm:p-8 pb-10 max-w-[65%] sm:max-w-[56%]">
+          <div className="relative z-10 p-5 sm:p-8 pb-11 sm:pb-12 max-w-[80%] min-[400px]:max-w-[70%] sm:max-w-[56%]">
             <div className="text-[10px] sm:text-xs font-semibold tracking-widest uppercase text-white/90">
               {slide.kicker}
             </div>
-            <h1 className="font-display text-[34px] sm:text-[44px] leading-[0.96] uppercase mt-1.5 mb-2.5 text-balance">
+            <h1 className="font-display text-[28px] min-[375px]:text-[33px] sm:text-[44px] leading-[0.96] uppercase mt-1.5 mb-2.5 text-balance">
               {slide.headlineLines.map((line, idx) => (
                 <span key={idx} className="block">
                   {line}

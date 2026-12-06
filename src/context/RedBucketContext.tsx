@@ -197,6 +197,37 @@ export const RedBucketProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     return () => window.clearTimeout(timer);
   }, [toast]);
 
+  // Keep adaptive mobile-full-view vs desktop-drawer/modal synchronized on resize/orientation change
+  useEffect(() => {
+    const handleResize = () => {
+      const desktop = window.innerWidth >= 768;
+      if (desktop) {
+        if (view === 'item') {
+          setView('home');
+        } else if (view === 'cart') {
+          setCartOpen(true);
+          setView('home');
+        } else if (view === 'filters') {
+          setFilterOpen(true);
+          setView('home');
+        }
+      } else if (view === 'home') {
+        if (customizingItem) {
+          setView('item');
+        } else if (cartOpen) {
+          setCartOpen(false);
+          setView('cart');
+        } else if (filterOpen) {
+          setFilterOpen(false);
+          setView('filters');
+        }
+      }
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [view, customizingItem, cartOpen, filterOpen]);
+
   const showToast = (msg: string) => setToast(msg);
 
   const isTabletOrDesktop = () =>

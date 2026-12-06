@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   AlertTriangle,
   BarChart3,
@@ -53,6 +53,15 @@ export const ErpDashboard: React.FC = () => {
 
   const [orderFilter, setOrderFilter] = useState<'All' | OrderStatus>('All');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileMenuOpen]);
 
   const lowStockItems = inventory.filter((i) => i.quantity < i.threshold);
   const activeKitchenCount = orders.filter(
@@ -183,29 +192,29 @@ export const ErpDashboard: React.FC = () => {
           aria-modal="true"
           aria-label="ERP Navigation Drawer"
         >
-          <div className="w-64 h-full bg-[#1A1A1A] text-[#FAF6F0] p-5 shadow-2xl">
+          <div className="w-[min(16rem,84%)] h-full bg-[#1A1A1A] text-[#FAF6F0] p-5 shadow-2xl overflow-y-auto">
             {sidebarContent(() => setMobileMenuOpen(false))}
           </div>
         </div>
       )}
 
       {/* Main Content */}
-      <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl">
-        <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-[#EFE3D6]">
-          <div>
-            <h1 className="font-display text-3xl sm:text-4xl uppercase text-[#1A1A1A]">
+      <main className="flex-1 min-w-0 p-3.5 sm:p-6 lg:p-8 max-w-7xl">
+        <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-6 border-b border-[#EFE3D6]">
+          <div className="min-w-0">
+            <h1 className="font-display text-2xl sm:text-4xl uppercase text-[#1A1A1A]">
               {ERP_TABS.find((t) => t.id === erpTab)?.label}
             </h1>
-            <p className="text-xs sm:text-sm text-[#6E6A65] mt-0.5">
+            <p className="text-xs sm:text-sm text-[#6E6A65] mt-0.5 break-words">
               Signed in as <span className="font-semibold text-[#1A1A1A]">{erpUser?.role}</span> (
               {erpUser?.email})
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
             <button
               type="button"
               onClick={() => navigate('home')}
-              className="px-4 py-2 rounded-xl bg-white border border-[#EFE3D6] text-xs font-bold text-[#1A1A1A] hover:border-[#C8102E] cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-white border border-[#EFE3D6] text-xs font-bold text-[#1A1A1A] hover:border-[#C8102E] whitespace-nowrap cursor-pointer"
             >
               View Live Storefront →
             </button>
@@ -215,48 +224,50 @@ export const ErpDashboard: React.FC = () => {
         {/* TAB 1: OVERVIEW */}
         {erpTab === 'overview' && (
           <div className="space-y-6">
-            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4 tabular-nums">
-              <div className="bg-white rounded-2xl p-5 shadow-warm border border-[#EFE3D6]">
-                <div className="text-xs font-medium text-[#6E6A65]">Daily Orders</div>
-                <div className="text-2xl font-bold text-[#1A1A1A] mt-1 font-mono-num">
+            <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4 tabular-nums">
+              <div className="bg-white rounded-2xl p-3.5 sm:p-5 shadow-warm border border-[#EFE3D6]">
+                <div className="text-[11px] sm:text-xs font-medium text-[#6E6A65]">Daily Orders</div>
+                <div className="text-lg min-[380px]:text-xl lg:text-2xl font-bold text-[#1A1A1A] mt-1 font-mono-num">
                   {dailyOrdersCount}
                 </div>
               </div>
-              <div className="bg-white rounded-2xl p-5 shadow-warm border border-[#EFE3D6]">
-                <div className="text-xs font-medium text-[#6E6A65]">Gross Revenue</div>
-                <div className="text-2xl font-bold text-[#1A1A1A] mt-1 font-mono-num">
+              <div className="bg-white rounded-2xl p-3.5 sm:p-5 shadow-warm border border-[#EFE3D6]">
+                <div className="text-[11px] sm:text-xs font-medium text-[#6E6A65]">Gross Revenue</div>
+                <div className="text-lg min-[380px]:text-xl lg:text-2xl font-bold text-[#1A1A1A] mt-1 font-mono-num">
                   ${grossRevenue.toFixed(2)}
                 </div>
               </div>
-              <div className="bg-white rounded-2xl p-5 shadow-warm border border-[#EFE3D6]">
-                <div className="text-xs font-medium text-[#6E6A65]">Kitchen Queue</div>
-                <div className="text-2xl font-bold text-[#1A1A1A] mt-1 font-mono-num">
+              <div className="bg-white rounded-2xl p-3.5 sm:p-5 shadow-warm border border-[#EFE3D6]">
+                <div className="text-[11px] sm:text-xs font-medium text-[#6E6A65]">Kitchen Queue</div>
+                <div className="text-lg min-[380px]:text-xl lg:text-2xl font-bold text-[#1A1A1A] mt-1 font-mono-num">
                   {activeKitchenCount}
                 </div>
               </div>
-              <div className="bg-white rounded-2xl p-5 shadow-warm border border-[#EFE3D6]">
-                <div className="text-xs font-medium text-[#6E6A65]">Avg Prep Time</div>
-                <div className="text-2xl font-bold text-[#1E8E4E] mt-1 font-mono-num">11 min</div>
+              <div className="bg-white rounded-2xl p-3.5 sm:p-5 shadow-warm border border-[#EFE3D6]">
+                <div className="text-[11px] sm:text-xs font-medium text-[#6E6A65]">Avg Prep Time</div>
+                <div className="text-lg min-[380px]:text-xl lg:text-2xl font-bold text-[#1E8E4E] mt-1 font-mono-num">
+                  11 min
+                </div>
               </div>
-              <div className="bg-white rounded-2xl p-5 shadow-warm border border-[#EFE3D6]">
-                <div className="text-xs font-medium text-[#6E6A65]">Low-Stock Alerts</div>
-                <div className="text-2xl font-bold text-[#C8102E] mt-1 font-mono-num">
+              <div className="col-span-2 lg:col-span-1 bg-white rounded-2xl p-3.5 sm:p-5 shadow-warm border border-[#EFE3D6]">
+                <div className="text-[11px] sm:text-xs font-medium text-[#6E6A65]">Low-Stock Alerts</div>
+                <div className="text-lg min-[380px]:text-xl lg:text-2xl font-bold text-[#C8102E] mt-1 font-mono-num">
                   {lowStockItems.length}
                 </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
               {/* Low Stock Alerts */}
-              <div className="bg-white rounded-2xl p-5 shadow-warm border border-[#EFE3D6]">
-                <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-base font-bold text-[#1A1A1A]">
+              <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-warm border border-[#EFE3D6]">
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <h2 className="text-sm sm:text-base font-bold text-[#1A1A1A]">
                     Low-Stock Ingredient Alerts
                   </h2>
                   <button
                     type="button"
                     onClick={() => setErpTab('inventory')}
-                    className="text-xs font-bold text-[#C8102E] hover:underline cursor-pointer"
+                    className="text-xs font-bold text-[#C8102E] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Manage Inventory →
                   </button>
@@ -271,11 +282,11 @@ export const ErpDashboard: React.FC = () => {
                     {lowStockItems.map((inv) => (
                       <div
                         key={inv.id}
-                        className="p-3.5 rounded-xl bg-[#FFF4EA] border border-[#EFE3D6] flex items-center justify-between gap-3"
+                        className="p-3.5 rounded-xl bg-[#FFF4EA] border border-[#EFE3D6] flex flex-col min-[420px]:flex-row min-[420px]:items-center justify-between gap-3"
                       >
-                        <div className="flex items-start gap-2.5">
+                        <div className="flex items-start gap-2.5 min-w-0">
                           <AlertTriangle className="w-4 h-4 text-[#C8102E] mt-0.5 shrink-0" />
-                          <div>
+                          <div className="min-w-0">
                             <div className="text-sm font-bold text-[#1A1A1A]">{inv.name}</div>
                             <div className="text-xs text-[#6E6A65] tabular-nums">
                               {inv.quantity} {inv.unit} left (reorder at {inv.threshold} {inv.unit})
@@ -286,7 +297,7 @@ export const ErpDashboard: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => restockInventory(inv.id, 25)}
-                          className="px-3 py-1.5 rounded-lg bg-[#C8102E] text-white text-xs font-bold shrink-0 cursor-pointer"
+                          className="self-start min-[420px]:self-auto px-3 py-1.5 rounded-lg bg-[#C8102E] text-white text-xs font-bold shrink-0 cursor-pointer"
                         >
                           + Restock
                         </button>
@@ -297,13 +308,15 @@ export const ErpDashboard: React.FC = () => {
               </div>
 
               {/* Latest Incoming Orders with Vector Cards */}
-              <div className="bg-white rounded-2xl p-5 shadow-warm border border-[#EFE3D6]">
-                <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-base font-bold text-[#1A1A1A]">Latest Storefront Orders</h2>
+              <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-warm border border-[#EFE3D6]">
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <h2 className="text-sm sm:text-base font-bold text-[#1A1A1A]">
+                    Latest Storefront Orders
+                  </h2>
                   <button
                     type="button"
                     onClick={() => setErpTab('orders')}
-                    className="text-xs font-bold text-[#C8102E] hover:underline cursor-pointer"
+                    className="text-xs font-bold text-[#C8102E] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Open KDS Board →
                   </button>
@@ -313,9 +326,11 @@ export const ErpDashboard: React.FC = () => {
                   {orders.slice(0, 4).map((o) => (
                     <div
                       key={o.id}
-                      className="rounded-2xl p-3.5 bg-[#FAF6F0]/65 border border-[#EFE3D6] flex items-center gap-3.5"
+                      className="rounded-2xl p-3 sm:p-3.5 bg-[#FAF6F0]/65 border border-[#EFE3D6] flex items-center gap-2.5 sm:gap-3.5"
                     >
-                      <VectorTicketIllustration status={o.status} />
+                      <div className="hidden min-[380px]:block shrink-0">
+                        <VectorTicketIllustration status={o.status} />
+                      </div>
 
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-2 mb-1">
@@ -329,8 +344,8 @@ export const ErpDashboard: React.FC = () => {
                         <div className="text-xs text-[#6E6A65] truncate mb-2">
                           {o.itemsSummary}
                         </div>
-                        <div className="flex items-center justify-between gap-3">
-                          <div className="flex-1 max-w-[160px]">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex-1 min-w-[110px] max-w-[160px]">
                             <VectorOrderPipeline status={o.status} />
                           </div>
                           <VectorChannelBadge channel={o.channel} />
@@ -353,7 +368,7 @@ export const ErpDashboard: React.FC = () => {
                   key={status}
                   type="button"
                   onClick={() => setOrderFilter(status)}
-                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border cursor-pointer ${
+                  className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold border cursor-pointer ${
                     orderFilter === status
                       ? 'bg-[#C8102E] border-[#C8102E] text-white'
                       : 'bg-white border-[#EFE3D6] text-[#1A1A1A]'
@@ -364,7 +379,7 @@ export const ErpDashboard: React.FC = () => {
               ))}
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-4">
               {ORDER_STEPS.filter((st) => orderFilter === 'All' || orderFilter === st).map(
                 (columnStatus) => {
                   const colOrders = orders.filter((o) => o.status === columnStatus);
@@ -374,7 +389,7 @@ export const ErpDashboard: React.FC = () => {
                   return (
                     <div
                       key={columnStatus}
-                      className="rounded-2xl bg-[#FFF4EA] border border-[#EFE3D6] p-3.5 min-h-[260px]"
+                      className="rounded-2xl bg-[#FFF4EA] border border-[#EFE3D6] p-3 sm:p-3.5 min-h-[220px] xl:min-h-[260px]"
                     >
                       <div className="flex items-center justify-between px-1 mb-3">
                         <h3 className="text-sm font-bold text-[#1A1A1A]">{columnStatus}</h3>
@@ -392,11 +407,13 @@ export const ErpDashboard: React.FC = () => {
                           colOrders.map((order) => (
                             <div
                               key={order.id}
-                              className="bg-white rounded-2xl p-4 shadow-warm border border-[#EFE3D6] flex flex-col gap-3"
+                              className="bg-white rounded-2xl p-3.5 shadow-warm border border-[#EFE3D6] flex flex-col gap-3"
                             >
-                              <div className="flex items-start justify-between gap-2">
-                                <div className="flex items-center gap-2.5 min-w-0">
-                                  <VectorTicketIllustration status={order.status} />
+                              <div className="flex flex-wrap items-start justify-between gap-2">
+                                <div className="flex items-center gap-2 min-w-0 flex-1">
+                                  <div className="xl:hidden 2xl:block shrink-0">
+                                    <VectorTicketIllustration status={order.status} />
+                                  </div>
                                   <div className="min-w-0">
                                     <div className="text-sm font-bold text-[#1A1A1A] tabular-nums truncate">
                                       #{order.id}
@@ -423,12 +440,12 @@ export const ErpDashboard: React.FC = () => {
                                   <button
                                     type="button"
                                     onClick={() => advanceOrderStatus(order.id)}
-                                    className="px-3.5 py-1.5 rounded-full bg-[#C8102E] hover:bg-[#D32F2F] text-white text-xs font-bold cursor-pointer"
+                                    className="px-3.5 py-1.5 rounded-full bg-[#C8102E] hover:bg-[#D32F2F] text-white text-xs font-bold whitespace-nowrap cursor-pointer"
                                   >
                                     → {nextLabel}
                                   </button>
                                 ) : (
-                                  <span className="px-2.5 py-1 rounded-full bg-[#E6F4EA] text-[#1E8E4E] text-xs font-bold">
+                                  <span className="px-2.5 py-1 rounded-full bg-[#E6F4EA] text-[#1E8E4E] text-xs font-bold whitespace-nowrap">
                                     Completed
                                   </span>
                                 )}
@@ -448,11 +465,87 @@ export const ErpDashboard: React.FC = () => {
         {/* TAB 3: MENU & PRICING */}
         {erpTab === 'menu' && (
           <div className="bg-white rounded-2xl shadow-warm border border-[#EFE3D6] overflow-hidden">
-            <div className="px-5 py-3.5 bg-[#FFF4EA] border-b border-[#EFE3D6] text-xs text-[#6E6A65]">
+            <div className="px-4 sm:px-5 py-3.5 bg-[#FFF4EA] border-b border-[#EFE3D6] text-xs text-[#6E6A65]">
               Edits to pricing, promo badges, or availability sync immediately with the customer
               storefront.
             </div>
-            <div className="overflow-x-auto">
+
+            {/* Mobile & Small Tablet Card View (< 768px) */}
+            <div className="md:hidden divide-y divide-[#EFE3D6]">
+              {menu.map((item) => (
+                <div key={item.id} className="p-4 space-y-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-11 h-11 rounded-lg overflow-hidden bg-[#FFF8F1] shrink-0">
+                        <FoodVisual
+                          image={item.image}
+                          visualKind={item.visualKind}
+                          alt={item.name}
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-sm font-semibold text-[#1A1A1A] truncate">
+                          {item.name}
+                        </div>
+                        <div className="text-xs text-[#6E6A65]">{item.cat}</div>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => toggleMenuAvailability(item.id)}
+                      className={`px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                        item.available
+                          ? 'bg-[#E6F4EA] text-[#1E8E4E]'
+                          : 'bg-[#FDEBEC] text-[#C8102E]'
+                      }`}
+                    >
+                      {item.available ? 'On menu' : 'Sold out'}
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <label className="block">
+                      <span className="block text-[11px] font-semibold text-[#6E6A65] mb-1">
+                        Price ($)
+                      </span>
+                      <input
+                        type="number"
+                        step="0.01"
+                        min="0.50"
+                        value={item.price}
+                        aria-label={`Price for ${item.name}`}
+                        onChange={(e) => {
+                          const val = parseFloat(e.target.value);
+                          if (!Number.isNaN(val)) updateMenuPrice(item.id, val);
+                        }}
+                        className="w-full px-3 py-2 rounded-lg border border-[#EFE3D6] bg-[#FAF6F0] text-sm font-bold tabular-nums outline-none focus:border-[#C8102E]"
+                      />
+                    </label>
+
+                    <label className="block">
+                      <span className="block text-[11px] font-semibold text-[#6E6A65] mb-1">
+                        Promo Tag
+                      </span>
+                      <select
+                        value={item.tag}
+                        aria-label={`Promo tag for ${item.name}`}
+                        onChange={(e) => updateMenuTag(item.id, e.target.value as PromoTag)}
+                        className="w-full px-2.5 py-2 rounded-lg border border-[#EFE3D6] bg-[#FAF6F0] text-xs font-semibold outline-none focus:border-[#C8102E] h-[38px]"
+                      >
+                        <option value="">None</option>
+                        <option value="BESTSELLER">BESTSELLER</option>
+                        <option value="POPULAR">POPULAR</option>
+                        <option value="SAVE 15%">SAVE 15%</option>
+                      </select>
+                    </label>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Tablet & Desktop Table View (>= 768px) */}
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#EFE3D6] text-xs uppercase tracking-wider text-[#6E6A65]">
@@ -510,7 +603,7 @@ export const ErpDashboard: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => toggleMenuAvailability(item.id)}
-                          className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                          className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
                             item.available
                               ? 'bg-[#E6F4EA] text-[#1E8E4E]'
                               : 'bg-[#FDEBEC] text-[#C8102E]'
@@ -530,7 +623,65 @@ export const ErpDashboard: React.FC = () => {
         {/* TAB 4: INVENTORY & SUPPLY */}
         {erpTab === 'inventory' && (
           <div className="bg-white rounded-2xl shadow-warm border border-[#EFE3D6] overflow-hidden">
-            <div className="overflow-x-auto">
+            {/* Mobile & Small Tablet Card View (< 768px) */}
+            <div className="md:hidden divide-y divide-[#EFE3D6]">
+              {inventory.map((inv) => {
+                const isLow = inv.quantity < inv.threshold;
+                const pct = Math.min(100, Math.round((inv.quantity / inv.max) * 100));
+                return (
+                  <div key={inv.id} className="p-4 space-y-2.5">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <div className="text-sm font-bold text-[#1A1A1A]">{inv.name}</div>
+                        <div className="text-xs text-[#6E6A65] mt-0.5">
+                          {inv.supplier} · Reorder at {inv.threshold} {inv.unit}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => restockInventory(inv.id, 30)}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#FAF6F0] hover:bg-[#FDEBEC] border border-[#EFE3D6] text-xs font-bold text-[#C8102E] shrink-0 cursor-pointer"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                        <span>Restock</span>
+                      </button>
+                    </div>
+
+                    <div className="h-2 w-full rounded-full bg-[#EFE3D6] overflow-hidden">
+                      <div
+                        className={`h-full rounded-full ${isLow ? 'bg-[#C8102E]' : 'bg-[#1E8E4E]'}`}
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="font-bold text-[#1A1A1A] tabular-nums">
+                        {inv.quantity} / {inv.max} {inv.unit}
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                            inv.supplierStatus === 'Active'
+                              ? 'bg-[#E6F4EA] text-[#1E8E4E]'
+                              : 'bg-[#FFF1E0] text-[#B45309]'
+                          }`}
+                        >
+                          {inv.supplierStatus}
+                        </span>
+                        {isLow && (
+                          <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#FDEBEC] text-[#C8102E]">
+                            Reorder
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Tablet & Desktop Table View (>= 768px) */}
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#EFE3D6] text-xs uppercase tracking-wider text-[#6E6A65]">
@@ -604,7 +755,34 @@ export const ErpDashboard: React.FC = () => {
         {/* TAB 5: STAFF & SHIFTS */}
         {erpTab === 'staff' && (
           <div className="bg-white rounded-2xl shadow-warm border border-[#EFE3D6] overflow-hidden">
-            <div className="overflow-x-auto">
+            {/* Mobile Card View (< 640px) */}
+            <div className="sm:hidden divide-y divide-[#EFE3D6]">
+              {staff.map((member) => (
+                <div key={member.id} className="p-4 flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="text-sm font-semibold text-[#1A1A1A] truncate">
+                      {member.name}
+                    </div>
+                    <div className="text-xs text-[#6E6A65] mt-0.5">{member.role}</div>
+                    <div className="text-xs font-mono-num text-[#1A1A1A] mt-1">{member.shift}</div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => toggleStaffShift(member.id)}
+                    className={`px-3 py-1.5 rounded-full text-xs font-bold shrink-0 cursor-pointer ${
+                      member.onShift
+                        ? 'bg-[#E6F4EA] text-[#1E8E4E]'
+                        : 'bg-[#FFF1E0] text-[#B45309]'
+                    }`}
+                  >
+                    {member.onShift ? 'On shift' : 'Off shift'}
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            {/* Tablet & Desktop Table View (>= 640px) */}
+            <div className="hidden sm:block overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#EFE3D6] text-xs uppercase tracking-wider text-[#6E6A65]">
@@ -626,7 +804,7 @@ export const ErpDashboard: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => toggleStaffShift(member.id)}
-                          className={`px-3 py-1 rounded-full text-xs font-bold cursor-pointer ${
+                          className={`px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer ${
                             member.onShift
                               ? 'bg-[#E6F4EA] text-[#1E8E4E]'
                               : 'bg-[#FFF1E0] text-[#B45309]'

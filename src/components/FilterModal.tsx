@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { ArrowLeft, Star, X } from 'lucide-react';
 import { CATEGORIES } from '../data/mockData';
 import { useRedBucket } from '../context/RedBucketContext';
@@ -27,16 +27,26 @@ export const FilterModal: React.FC = () => {
   } = useRedBucket();
 
   const isMobileFullView = view === 'filters';
-  if (!isMobileFullView && !filterOpen) return null;
 
   const close = () => {
     setFilterOpen(false);
     if (isMobileFullView) goBack();
   };
 
+  useEffect(() => {
+    if (!isMobileFullView && !filterOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isMobileFullView, filterOpen]);
+
+  if (!isMobileFullView && !filterOpen) return null;
+
   const inner = (
-    <div className="flex flex-col h-full bg-[#FAF6F0]">
-      <div className="px-5 py-4 bg-white border-b border-[#EFE3D6] flex items-center justify-between">
+    <div className="flex flex-col flex-1 min-h-0 bg-[#FAF6F0]">
+      <div className="px-4 sm:px-5 py-3.5 sm:py-4 bg-white border-b border-[#EFE3D6] flex items-center justify-between shrink-0">
         <button
           type="button"
           onClick={close}
@@ -144,7 +154,7 @@ export const FilterModal: React.FC = () => {
         </div>
       </div>
 
-      <div className="p-4 sm:p-5 bg-white border-t border-[#EFE3D6]">
+      <div className="p-4 sm:p-5 bg-white border-t border-[#EFE3D6] shrink-0 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <button
           type="button"
           onClick={close}
@@ -157,7 +167,11 @@ export const FilterModal: React.FC = () => {
   );
 
   if (isMobileFullView) {
-    return <div className="min-h-screen bg-[#FAF6F0] max-w-xl mx-auto">{inner}</div>;
+    return (
+      <div className="h-[100dvh] min-h-screen bg-[#FAF6F0] max-w-xl mx-auto flex flex-col overflow-hidden">
+        {inner}
+      </div>
+    );
   }
 
   return (
@@ -170,7 +184,7 @@ export const FilterModal: React.FC = () => {
       aria-modal="true"
       aria-label="Filter menu items"
     >
-      <div className="w-full max-w-md max-h-[85vh] rounded-3xl overflow-hidden shadow-2xl border border-[#EFE3D6]">
+      <div className="w-full max-w-md max-h-[88dvh] rounded-3xl overflow-hidden shadow-2xl border border-[#EFE3D6] flex flex-col">
         {inner}
       </div>
     </div>

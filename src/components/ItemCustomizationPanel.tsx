@@ -27,6 +27,15 @@ export const ItemCustomizationPanel: React.FC = () => {
     setQuantity(1);
   }, [customizingItem?.id]);
 
+  useEffect(() => {
+    if (!customizingItem) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeItemCustomization();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [customizingItem, closeItemCustomization]);
+
   if (!customizingItem) return null;
 
   const isMobileFullView = view === 'item';
@@ -47,9 +56,9 @@ export const ItemCustomizationPanel: React.FC = () => {
   };
 
   const bodyContent = (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-full min-h-0">
       {/* Hero Media Header */}
-      <div className="relative h-56 sm:h-64 bg-[#2F060B] shrink-0">
+      <div className="relative h-40 min-[400px]:h-52 sm:h-60 max-h-[34dvh] bg-[#2F060B] shrink-0">
         <FoodVisual
           image={customizingItem.image}
           visualKind={customizingItem.visualKind}
@@ -174,22 +183,22 @@ export const ItemCustomizationPanel: React.FC = () => {
       </div>
 
       {/* Sticky Action Footer */}
-      <div className="p-4 sm:p-5 bg-white border-t border-[#EFE3D6] flex items-center gap-3 shrink-0">
-        <div className="flex items-center gap-2 bg-[#FAF6F0] rounded-xl p-1 border border-[#EFE3D6]">
+      <div className="p-3.5 sm:p-5 bg-white border-t border-[#EFE3D6] flex items-center gap-2.5 sm:gap-3 shrink-0 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
+        <div className="flex items-center gap-1.5 sm:gap-2 bg-[#FAF6F0] rounded-xl p-1 border border-[#EFE3D6] shrink-0">
           <button
             type="button"
             onClick={() => setQuantity((q) => Math.max(1, q - 1))}
             aria-label="Decrease quantity"
-            className="w-9 h-9 rounded-lg bg-white flex items-center justify-center text-[#1A1A1A] hover:bg-[#FDEBEC] cursor-pointer"
+            className="w-8 h-8 min-[380px]:w-9 min-[380px]:h-9 rounded-lg bg-white flex items-center justify-center text-[#1A1A1A] hover:bg-[#FDEBEC] cursor-pointer"
           >
             <Minus className="w-4 h-4" />
           </button>
-          <span className="w-7 text-center text-sm font-bold tabular-nums">{quantity}</span>
+          <span className="w-6 sm:w-7 text-center text-sm font-bold tabular-nums">{quantity}</span>
           <button
             type="button"
             onClick={() => setQuantity((q) => q + 1)}
             aria-label="Increase quantity"
-            className="w-9 h-9 rounded-lg bg-white flex items-center justify-center text-[#1A1A1A] hover:bg-[#FDEBEC] cursor-pointer"
+            className="w-8 h-8 min-[380px]:w-9 min-[380px]:h-9 rounded-lg bg-white flex items-center justify-center text-[#1A1A1A] hover:bg-[#FDEBEC] cursor-pointer"
           >
             <Plus className="w-4 h-4" />
           </button>
@@ -198,7 +207,7 @@ export const ItemCustomizationPanel: React.FC = () => {
         <button
           type="button"
           onClick={handleConfirm}
-          className="flex-1 h-12 rounded-xl bg-[#C8102E] hover:bg-[#D32F2F] text-white font-bold text-sm px-4 flex items-center justify-center transition-colors tabular-nums cursor-pointer"
+          className="flex-1 min-w-0 min-h-[48px] py-2 rounded-xl bg-[#C8102E] hover:bg-[#D32F2F] text-white font-bold text-xs min-[360px]:text-sm px-3 sm:px-4 flex items-center justify-center transition-colors tabular-nums cursor-pointer whitespace-nowrap"
         >
           Add to cart · ${totalPrice.toFixed(2)}
         </button>
@@ -208,7 +217,7 @@ export const ItemCustomizationPanel: React.FC = () => {
 
   if (isMobileFullView) {
     return (
-      <div className="min-h-screen bg-[#FAF6F0] flex flex-col max-w-xl mx-auto">
+      <div className="h-[100dvh] min-h-screen bg-[#FAF6F0] flex flex-col max-w-xl mx-auto overflow-hidden">
         {bodyContent}
       </div>
     );

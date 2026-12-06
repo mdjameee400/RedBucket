@@ -18,12 +18,14 @@
   html {
     scroll-behavior: smooth;
     font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
   }
 
   body {
     background-color: var(--rb-canvas);
     color: var(--rb-ink);
     margin: 0;
+    overflow-x: clip;
   }
 
   @media (prefers-reduced-motion: reduce) {

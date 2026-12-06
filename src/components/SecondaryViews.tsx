@@ -214,28 +214,30 @@ export const TrackOrderView: React.FC = () => {
         </div>
 
         {/* Two-Column Key-Value Summary Rows */}
-        <dl className="space-y-3 text-sm mb-6">
-          <div className="flex items-center justify-between gap-4">
-            <dt className="text-[#6E6A65]">Order ID</dt>
+        <dl className="space-y-3 text-xs sm:text-sm mb-6">
+          <div className="flex items-center justify-between gap-3 sm:gap-4">
+            <dt className="text-[#6E6A65] shrink-0">Order ID</dt>
             <dd className="font-semibold text-[#1A1A1A] font-mono-num">#{activeOrder.id}</dd>
           </div>
-          <div className="flex items-center justify-between gap-4">
-            <dt className="text-[#6E6A65]">Shipping Address</dt>
-            <dd className="font-semibold text-[#1A1A1A] text-right">25 Maple Street, Springfield</dd>
+          <div className="flex items-start justify-between gap-3 sm:gap-4">
+            <dt className="text-[#6E6A65] shrink-0">Shipping Address</dt>
+            <dd className="font-semibold text-[#1A1A1A] text-right min-w-0">
+              25 Maple Street, Springfield
+            </dd>
           </div>
-          <div className="flex items-center justify-between gap-4">
-            <dt className="text-[#6E6A65]">Tracking ID</dt>
+          <div className="flex items-center justify-between gap-3 sm:gap-4">
+            <dt className="text-[#6E6A65] shrink-0">Tracking ID</dt>
             <dd className="font-semibold text-[#1A1A1A] font-mono-num">{trackingCode}</dd>
           </div>
-          <div className="flex items-center justify-between gap-4">
-            <dt className="text-[#6E6A65]">Est. Delivery Time</dt>
-            <dd className="font-semibold text-[#1A1A1A] tabular-nums">
+          <div className="flex items-start justify-between gap-3 sm:gap-4">
+            <dt className="text-[#6E6A65] shrink-0">Est. Delivery Time</dt>
+            <dd className="font-semibold text-[#1A1A1A] tabular-nums text-right min-w-0">
               {activeOrder.placedAt} · {statusCopy.eta}
             </dd>
           </div>
-          <div className="flex items-center justify-between gap-4 pt-2 border-t border-dashed border-[#EFE3D6]">
-            <dt className="text-[#6E6A65]">Total ({activeOrder.paymentMethod})</dt>
-            <dd className="font-bold text-[#C8102E] tabular-nums">
+          <div className="flex items-center justify-between gap-3 sm:gap-4 pt-2 border-t border-dashed border-[#EFE3D6]">
+            <dt className="text-[#6E6A65] min-w-0 truncate">Total ({activeOrder.paymentMethod})</dt>
+            <dd className="font-bold text-[#C8102E] tabular-nums shrink-0">
               ${activeOrder.total.toFixed(2)}
             </dd>
           </div>
@@ -295,7 +297,7 @@ export const AccountView: React.FC = () => {
   ];
 
   return (
-    <div className="max-w-xl mx-auto px-4 py-6 pb-28 lg:pb-12">
+    <div className="max-w-xl mx-auto px-4 py-6 pb-28 min-[860px]:pb-12">
       <div className="flex items-center justify-between mb-6">
         <button
           type="button"
@@ -309,13 +311,15 @@ export const AccountView: React.FC = () => {
         <span className="w-10" />
       </div>
 
-      <div className="bg-white rounded-3xl p-5 shadow-warm border border-[#EFE3D6] flex items-center gap-4 mb-5">
-        <div className="w-16 h-16 rounded-full bg-[#FDEBEC] text-[#C8102E] flex items-center justify-center font-display text-2xl shrink-0">
+      <div className="bg-white rounded-3xl p-4 sm:p-5 shadow-warm border border-[#EFE3D6] flex items-center gap-3.5 sm:gap-4 mb-5">
+        <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#FDEBEC] text-[#C8102E] flex items-center justify-center font-display text-xl sm:text-2xl shrink-0">
           CL
         </div>
-        <div>
+        <div className="min-w-0 flex-1">
           <h2 className="text-base font-bold text-[#1A1A1A]">Chicken Lover</h2>
-          <p className="text-xs text-[#6E6A65]">chicken.lover@redbucket.demo · Gold Crunch Member</p>
+          <p className="text-xs text-[#6E6A65] break-words">
+            chicken.lover@redbucket.demo · Gold Crunch Member
+          </p>
         </div>
       </div>
 
@@ -371,7 +375,7 @@ export const PaymentMethodsView: React.FC = () => {
   };
 
   return (
-    <div className="max-w-xl mx-auto px-4 py-6 pb-28">
+    <div className="max-w-xl mx-auto px-4 py-6 pb-12 min-[860px]:pb-14">
       <div className="flex items-center justify-between mb-6">
         <button
           type="button"
@@ -393,23 +397,23 @@ export const PaymentMethodsView: React.FC = () => {
               key={m.id}
               type="button"
               onClick={() => setSelectedPaymentIndex(i)}
-              className={`w-full px-4 py-4 rounded-2xl border flex items-center justify-between text-left transition-colors cursor-pointer ${
+              className={`w-full px-3.5 sm:px-4 py-3.5 sm:py-4 rounded-2xl border flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
                 on
                   ? 'bg-[#FDEBEC] border-[#C8102E] text-[#1A1A1A] font-semibold'
                   : 'bg-white border-[#EFE3D6] text-[#1A1A1A]'
               }`}
             >
-              <span className="flex items-center gap-3 text-sm">
+              <span className="flex items-center gap-3 text-xs sm:text-sm min-w-0">
                 <span
-                  className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
+                  className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
                     on ? 'border-[#C8102E]' : 'border-[#6E6A65]'
                   }`}
                 >
                   {on && <span className="w-2 h-2 rounded-full bg-[#C8102E]" />}
                 </span>
-                <span>{m.label}</span>
+                <span className="truncate">{m.label}</span>
               </span>
-              <span className="text-xs font-bold text-[#6E6A65]">{m.tag}</span>
+              <span className="text-xs font-bold text-[#6E6A65] shrink-0">{m.tag}</span>
             </button>
           );
         })}
@@ -478,7 +482,7 @@ export const MobileNavigationDrawer: React.FC = () => {
       aria-modal="true"
       aria-label="Mobile menu"
     >
-      <div className="w-[min(320px,84%)] h-full bg-[#FAF6F0] p-5 flex flex-col justify-between shadow-2xl">
+      <div className="w-[min(320px,84%)] h-full bg-[#FAF6F0] p-5 flex flex-col justify-between gap-6 shadow-2xl overflow-y-auto">
         <div>
           <div className="flex items-center justify-between pb-4 border-b border-[#EFE3D6]">
             <span className="font-display italic text-3xl text-[#C8102E]">RedBucket</span>

@@ -29,16 +29,18 @@ const RedBucketShell: React.FC = () => {
       case 'item':
         return <ItemCustomizationPanel />;
       case 'cart':
-        return (
-          <>
-            <CartPanel />
-            <MobileBottomNav />
-          </>
-        );
+        return <CartPanel />;
       case 'filters':
         return <FilterModal />;
       case 'pay':
-        return <PaymentMethodsView />;
+        return (
+          <>
+            <div className="hidden min-[860px]:block">
+              <StorefrontHeader />
+            </div>
+            <PaymentMethodsView />
+          </>
+        );
       case 'track':
         return (
           <>
@@ -86,7 +88,7 @@ const RedBucketShell: React.FC = () => {
       {toast && (
         <div
           role="status"
-          className="fixed bottom-24 lg:bottom-8 left-1/2 -translate-x-1/2 z-[70] px-5 py-2.5 rounded-full bg-[#1A1A1A] text-[#FAF6F0] text-xs sm:text-sm font-semibold shadow-warm-lg whitespace-nowrap"
+          className="fixed bottom-24 min-[860px]:bottom-8 left-1/2 -translate-x-1/2 z-[70] max-w-[calc(100vw-2rem)] px-4 sm:px-5 py-2.5 rounded-full bg-[#1A1A1A] text-[#FAF6F0] text-xs sm:text-sm font-semibold shadow-warm-lg text-center"
         >
           {toast}
         </div>
