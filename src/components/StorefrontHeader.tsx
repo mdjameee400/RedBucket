@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Bell, LogIn, Menu, ShoppingBag } from 'lucide-react';
 import { useRedBucket } from '../context/RedBucketContext';
+import { RedBucketLogo } from './RedBucketLogo';
 
 export const StorefrontHeader: React.FC = () => {
   const {
@@ -8,6 +9,7 @@ export const StorefrontHeader: React.FC = () => {
     cartCount,
     openCart,
     navigate,
+    goHome,
     setMobileDrawerOpen,
     showToast,
     orders,
@@ -49,14 +51,8 @@ export const StorefrontHeader: React.FC = () => {
         }`}
       >
         <div className="max-w-7xl mx-auto px-5 lg:px-8 h-[72px] flex items-center justify-between gap-4 lg:gap-8">
-          {/* Zone 1: Single Brand Wordmark */}
-          <button
-            type="button"
-            onClick={() => navigate('home')}
-            className="font-display italic text-2xl lg:text-3xl text-[#C8102E] tracking-wide whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            RedBucket
-          </button>
+          {/* Zone 1: Custom Bucket Emblem & Brand Wordmark */}
+          <RedBucketLogo variant="light" size="md" onClick={goHome} />
 
           {/* Zone 2: Concise Nav Links */}
           <nav aria-label="Primary" className="flex items-center gap-4 lg:gap-7 text-xs lg:text-sm font-semibold text-[#1A1A1A]">
@@ -159,13 +155,14 @@ export const StorefrontHeader: React.FC = () => {
             <Menu className="w-5 h-5" />
           </button>
 
-          <div className="flex-1 min-w-0">
-            <div className="font-display italic text-[24px] min-[380px]:text-[28px] sm:text-[30px] leading-none text-[#C8102E] tracking-wide truncate">
-              RedBucket
-            </div>
-            <div className="text-[10px] min-[380px]:text-[11px] text-[#6E6A65] truncate mt-0.5">
-              Hot, crispy &amp; made fresh always.
-            </div>
+          <div className="flex-1 min-w-0 flex items-center">
+            <RedBucketLogo
+              variant="light"
+              size="sm"
+              subtitle="Hot, crispy & made fresh always."
+              onClick={goHome}
+              className="min-w-0"
+            />
           </div>
 
           <button

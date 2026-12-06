@@ -92,6 +92,7 @@ interface RedBucketContextValue {
   view: AppView;
   previousView: AppView;
   navigate: (next: AppView) => void;
+  goHome: () => void;
   goBack: () => void;
 
   // Storefront filters & search
@@ -246,6 +247,18 @@ export const RedBucketProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       setView(next);
     }
     setMobileDrawerOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const goHome = () => {
+    setCustomizingItem(null);
+    setCartOpen(false);
+    setFilterOpen(false);
+    setMobileDrawerOpen(false);
+    if (view !== 'home') {
+      setPreviousView(view);
+      setView('home');
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -576,6 +589,7 @@ export const RedBucketProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         view,
         previousView,
         navigate,
+        goHome,
         goBack,
         category,
         setCategory,

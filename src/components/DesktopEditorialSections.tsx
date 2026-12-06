@@ -17,9 +17,10 @@ import {
   STORE_LOCATIONS,
 } from '../data/mockData';
 import { useRedBucket } from '../context/RedBucketContext';
+import { RedBucketLogo } from './RedBucketLogo';
 
 export const DesktopEditorialSections: React.FC = () => {
-  const { setCategory, navigate, showToast, resetDemoData, erpUser } = useRedBucket();
+  const { setCategory, navigate, goHome, showToast, resetDemoData, erpUser } = useRedBucket();
   const [email, setEmail] = useState('');
 
   const handleOfferOrder = () => {
@@ -275,7 +276,9 @@ export const DesktopEditorialSections: React.FC = () => {
       <footer className="hidden min-[860px]:block rounded-3xl bg-[#1A1A1A] text-[#FAF6F0] p-8 lg:p-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-8 border-b border-white/10">
           <div className="lg:col-span-5">
-            <div className="font-display italic text-3xl text-[#F59E0B] mb-2">RedBucket</div>
+            <div className="mb-3">
+              <RedBucketLogo variant="dark" size="lg" onClick={goHome} />
+            </div>
             <p className="text-sm text-[#FAF6F0]/75 max-w-sm leading-relaxed mb-5">
               Hot, crispy, and made fresh always. Order online for rapid delivery or manage live
               kitchen queues in our integrated ERP portal.

@@ -22,6 +22,7 @@ import {
   VectorOrderPipeline,
   VectorTicketIllustration,
 } from './VectorOrderArtwork';
+import { RedBucketLogo } from './RedBucketLogo';
 
 const ERP_TABS: { id: ErpTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: 'overview', label: 'Overview', icon: BarChart3 },
@@ -38,6 +39,7 @@ export const ErpDashboard: React.FC = () => {
     setErpTab,
     logoutErp,
     navigate,
+    goHome,
     orders,
     advanceOrderStatus,
     menu,
@@ -73,13 +75,16 @@ export const ErpDashboard: React.FC = () => {
   const sidebarContent = (onItemClick?: () => void) => (
     <div className="flex flex-col justify-between h-full">
       <div>
-        <div className="mb-6 flex items-center justify-between">
-          <div>
-            <div className="font-display italic text-3xl text-[#F59E0B] leading-none">
-              RedBucket
-            </div>
-            <div className="text-[11px] text-white/60 mt-1">Operations &amp; Kitchen ERP</div>
-          </div>
+        <div className="mb-6 flex items-center justify-between gap-2">
+          <RedBucketLogo
+            variant="dark"
+            size="md"
+            subtitle="Operations & Kitchen ERP"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              goHome();
+            }}
+          />
           {onItemClick && (
             <button
               type="button"
@@ -164,14 +169,12 @@ export const ErpDashboard: React.FC = () => {
           >
             <Menu className="w-5 h-5" />
           </button>
-          <div>
-            <div className="font-display italic text-2xl text-[#F59E0B] leading-none">
-              RedBucket
-            </div>
-            <div className="text-[11px] text-white/65">
-              {ERP_TABS.find((t) => t.id === erpTab)?.label}
-            </div>
-          </div>
+          <RedBucketLogo
+            variant="dark"
+            size="sm"
+            subtitle={ERP_TABS.find((t) => t.id === erpTab)?.label}
+            onClick={goHome}
+          />
         </div>
         <button
           type="button"

@@ -25,6 +25,7 @@ import {
   VectorOrderPipeline,
   VectorTicketIllustration,
 } from './VectorOrderArtwork';
+import { RedBucketLogo } from './RedBucketLogo';
 
 export const TrackOrderView: React.FC = () => {
   const { orders, activeOrder, setActiveOrderId, navigate, showToast, erpUser } = useRedBucket();
@@ -437,6 +438,7 @@ export const MobileNavigationDrawer: React.FC = () => {
     mobileDrawerOpen,
     setMobileDrawerOpen,
     navigate,
+    goHome,
     openCart,
     setPaymentReturnTarget,
     resetDemoData,
@@ -485,7 +487,7 @@ export const MobileNavigationDrawer: React.FC = () => {
       <div className="w-[min(320px,84%)] h-full bg-[#FAF6F0] p-5 flex flex-col justify-between gap-6 shadow-2xl overflow-y-auto">
         <div>
           <div className="flex items-center justify-between pb-4 border-b border-[#EFE3D6]">
-            <span className="font-display italic text-3xl text-[#C8102E]">RedBucket</span>
+            <RedBucketLogo variant="light" size="md" onClick={goHome} />
             <button
               type="button"
               onClick={() => setMobileDrawerOpen(false)}

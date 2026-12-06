@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { DEMO_PRESETS } from '../data/mockData';
 import { useRedBucket } from '../context/RedBucketContext';
+import { RedBucketLogo } from './RedBucketLogo';
 
 type AuthPanelMode = 'signin' | 'magic' | 'forgot' | 'sso';
 
@@ -25,7 +26,7 @@ const SHORT_ROLE_DETAILS = [
 ];
 
 export const ErpLoginView: React.FC = () => {
-  const { navigate, loginErp, showToast } = useRedBucket();
+  const { navigate, goHome, loginErp, showToast } = useRedBucket();
 
   const [selectedPreset, setSelectedPreset] = useState(0);
   const [email, setEmail] = useState(DEMO_PRESETS[0].email);
@@ -121,9 +122,7 @@ export const ErpLoginView: React.FC = () => {
             <span>Back to Storefront</span>
           </button>
 
-          <span className="font-display italic text-2xl sm:text-[28px] text-[#C8102E] leading-none">
-            RedBucket
-          </span>
+          <RedBucketLogo variant="light" size="sm" onClick={goHome} />
         </div>
 
         {authMode === 'signin' && (

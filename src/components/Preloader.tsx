@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { RedBucketEmblem } from './RedBucketLogo';
 
 interface PreloaderProps {
   onComplete?: () => void;
@@ -63,43 +64,12 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
       }`}
     >
       <div className="flex flex-col items-center justify-center gap-3.5 max-w-sm">
-        {/* Serving Cloche Dome Icon with Steam */}
+        {/* Custom RedBucket Chicken Bucket Emblem */}
         <div className="rb-preloader-icon">
-          <svg
-            width="88"
-            height="88"
-            viewBox="0 0 80 80"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-            className="w-20 h-20 sm:w-24 sm:h-24 drop-shadow-[0_6px_14px_rgba(0,0,0,0.18)]"
-          >
-            {/* Subtle rising steam curl */}
-            <path
-              d="M40 16C38 12.8 42.5 10.5 40.5 7"
-              stroke="#FFFFFF"
-              strokeWidth="2.8"
-              strokeLinecap="round"
-              className="rb-preloader-steam"
-            />
-            <path
-              d="M46.5 17.5C45.3 15.2 48.2 13.6 47 11.2"
-              stroke="#FFFFFF"
-              strokeOpacity="0.78"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              className="rb-preloader-steam"
-            />
-            {/* Top Cloche Knob */}
-            <circle cx="40" cy="23.5" r="4.2" fill="#FFFFFF" />
-            {/* Cloche Dome */}
-            <path
-              d="M14 55C14 39.5 25.6 28 40 28C54.4 28 66 39.5 66 55H14Z"
-              fill="#FFFFFF"
-            />
-            {/* Serving Platter Tray Base */}
-            <rect x="8" y="57.5" width="64" height="5.5" rx="2.75" fill="#FFFFFF" />
-          </svg>
+          <RedBucketEmblem
+            variant="hero"
+            className="w-20 h-20 sm:w-24 sm:h-24 drop-shadow-[0_6px_16px_rgba(0,0,0,0.22)]"
+          />
         </div>
 
         {/* Brand Wordmark */}
