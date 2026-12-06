@@ -1,0 +1,6 @@
+{
+  "name": "RedBucket",
+  "description": "RedBucket — Crispy chicken food ordering storefront and full restaurant ERP management portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
