@@ -208,68 +208,92 @@ export const MenuSection: React.FC = () => {
           </button>
         </div>
       ) : (
-        <div className="max-w-3xl min-[860px]:max-w-none mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
+        <div className="max-w-3xl min-[860px]:max-w-none mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5 lg:gap-6">
           {filteredMenu.map((item) => {
             const isFav = favorites.includes(item.id);
             return (
               <article
                 key={item.id}
-                className={`group relative bg-white rounded-2xl lg:rounded-3xl p-2.5 sm:p-3 lg:p-4 shadow-warm border border-[#EFE3D6]/80 flex flex-col transition-transform duration-150 ${
-                  item.available ? 'hover:-translate-y-0.5 hover:border-[#C8102E]/35' : 'opacity-60'
+                className={`group relative bg-white rounded-[24px] p-2.5 sm:p-3 lg:p-3.5 shadow-warm border border-[#EFE3D6] flex flex-col transition-all duration-200 overflow-hidden ${
+                  item.available
+                    ? 'hover:-translate-y-1 hover:shadow-warm-lg hover:border-[#C8102E]/40'
+                    : 'opacity-60'
                 }`}
               >
-                {/* Top-Left Promo Tag & Top-Right Favorite */}
-                <div className="flex items-center justify-between gap-2 mb-2 min-h-[26px]">
-                  {item.tag ? (
-                    <span
-                      className={`px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold tracking-wide uppercase text-white ${
-                        item.tag === 'POPULAR' ? 'bg-[#F59E0B]' : 'bg-[#C8102E]'
-                      }`}
-                    >
-                      {item.tag}
-                    </span>
-                  ) : (
-                    <span className="text-[11px] font-semibold text-[#6E6A65]">{item.cat}</span>
-                  )}
+                {/* Media Stage with Floating Badges */}
+                <div className="relative w-full aspect-[4/3] rounded-[18px] overflow-hidden bg-gradient-to-b from-[#FFF9F2] to-[#FCEEE0] mb-3">
+                  <button
+                    type="button"
+                    disabled={!item.available}
+                    onClick={() => openItemCustomization(item)}
+                    aria-label={`Customize ${item.name}`}
+                    className="w-full h-full block cursor-pointer disabled:cursor-not-allowed"
+                  >
+                    <FoodVisual
+                      image={item.image}
+                      visualKind={item.visualKind}
+                      alt={item.name}
+                      className="group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </button>
 
+                  {/* Subtle bottom gradient for badge legibility */}
+                  <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/40 via-black/10 to-transparent pointer-events-none" />
+
+                  {/* Top-Left Promo Ribbon or Category */}
+                  <div className="absolute top-2.5 left-2.5 z-10 pointer-events-none">
+                    {item.tag ? (
+                      <span
+                        className={`inline-flex items-center px-2.5 py-1 rounded-full text-[9px] sm:text-[10px] font-bold tracking-wider uppercase text-white shadow-sm ${
+                          item.tag === 'POPULAR' ? 'bg-[#F59E0B]' : 'bg-[#C8102E]'
+                        }`}
+                      >
+                        {item.tag}
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/90 text-[#1A1A1A] backdrop-blur-sm shadow-sm">
+                        {item.cat}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Top-Right Frosted Favorite Button */}
                   <button
                     type="button"
                     onClick={() => toggleFavorite(item.id)}
-                    aria-label={isFav ? `Remove ${item.name} from favorites` : `Save ${item.name} to favorites`}
-                    className="w-8 h-8 rounded-full flex items-center justify-center text-[#6E6A65] hover:bg-[#FAF6F0] transition-colors cursor-pointer"
+                    aria-label={
+                      isFav
+                        ? `Remove ${item.name} from favorites`
+                        : `Save ${item.name} to favorites`
+                    }
+                    className="absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-white backdrop-blur-sm shadow-sm flex items-center justify-center transition-transform active:scale-90 cursor-pointer"
                   >
                     <Heart
                       className={`w-4 h-4 ${
-                        isFav ? 'fill-[#C8102E] text-[#C8102E]' : 'text-[#6E6A65]'
+                        isFav ? 'fill-[#C8102E] text-[#C8102E]' : 'text-[#1A1A1A]'
                       }`}
                     />
                   </button>
-                </div>
 
-                {/* Clickable Visual Frame */}
-                <button
-                  type="button"
-                  disabled={!item.available}
-                  onClick={() => openItemCustomization(item)}
-                  aria-label={`Customize ${item.name}`}
-                  className="relative w-full aspect-[4/3] rounded-xl lg:rounded-2xl overflow-hidden bg-[#FFF8F1] mb-3 cursor-pointer disabled:cursor-not-allowed"
-                >
-                  <FoodVisual
-                    image={item.image}
-                    visualKind={item.visualKind}
-                    alt={item.name}
-                    className="group-hover:scale-105 transition-transform duration-200"
-                  />
-                </button>
+                  {/* Bottom-Left Floating Rating Pill */}
+                  <div className="absolute bottom-2.5 left-2.5 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-sm text-[10px] sm:text-[11px] font-bold text-[#1A1A1A] shadow-sm tabular-nums pointer-events-none">
+                    <Star className="w-3 h-3 fill-[#F59E0B] text-[#F59E0B] shrink-0" />
+                    <span>{item.rating.toFixed(1)}</span>
+                    <span className="text-[#6E6A65] font-medium">({item.reviews}+)</span>
+                  </div>
+                </div>
 
                 {/* Title & Description */}
                 <button
                   type="button"
                   disabled={!item.available}
                   onClick={() => openItemCustomization(item)}
-                  className="text-left flex-1 cursor-pointer disabled:cursor-not-allowed"
+                  className="text-left flex-1 px-1 cursor-pointer disabled:cursor-not-allowed"
                 >
-                  <h3 className="text-xs sm:text-sm lg:text-base font-bold text-[#1A1A1A] leading-snug line-clamp-1">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#C8102E] mb-0.5">
+                    {item.cat}
+                  </div>
+                  <h3 className="text-sm sm:text-[15px] font-bold text-[#1A1A1A] leading-snug line-clamp-1 group-hover:text-[#C8102E] transition-colors">
                     {item.name}
                   </h3>
                   <p className="text-[11px] sm:text-xs text-[#6E6A65] mt-1 line-clamp-2 leading-relaxed">
@@ -277,28 +301,35 @@ export const MenuSection: React.FC = () => {
                   </p>
                 </button>
 
-                {/* Rating */}
-                <div className="flex items-center gap-1 text-[11px] sm:text-xs text-[#6E6A65] mt-2.5 tabular-nums">
-                  <Star className="w-3.5 h-3.5 fill-[#F59E0B] text-[#F59E0B] shrink-0" />
-                  <span className="font-semibold text-[#1A1A1A]">{item.rating.toFixed(1)}</span>
-                  <span>({item.reviews}+)</span>
-                </div>
-
-                {/* Price & Quick Add */}
-                <div className="flex items-center justify-between gap-2 mt-2.5 pt-2 border-t border-[#FAF6F0]">
-                  <span className="text-base sm:text-lg font-bold text-[#1A1A1A] tabular-nums">
-                    ${item.price.toFixed(2)}
-                  </span>
+                {/* Signature Ticket Divider + Price & Quick-Add */}
+                <div className="mt-3 pt-2.5 px-1 border-t border-dashed border-[#EFE3D6] flex items-center justify-between gap-2">
+                  <div>
+                    <div className="text-[10px] font-medium text-[#6E6A65] leading-none mb-0.5">
+                      Fresh batch
+                    </div>
+                    <span className="text-base sm:text-lg font-bold text-[#1A1A1A] tabular-nums leading-none">
+                      ${item.price.toFixed(2)}
+                    </span>
+                  </div>
 
                   {item.available ? (
-                    <button
-                      type="button"
-                      onClick={() => quickAddToCart(item)}
-                      aria-label={`Quick add ${item.name}`}
-                      className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#C8102E] hover:bg-[#D32F2F] text-white flex items-center justify-center shadow-sm active:scale-95 transition-all cursor-pointer"
-                    >
-                      <Plus className="w-5 h-5" />
-                    </button>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => openItemCustomization(item)}
+                        className="hidden sm:inline-flex px-2.5 py-1.5 rounded-full bg-[#FAF6F0] hover:bg-[#FDEBEC] text-[11px] font-bold text-[#1A1A1A] hover:text-[#C8102E] transition-colors cursor-pointer"
+                      >
+                        Options
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => quickAddToCart(item)}
+                        aria-label={`Quick add ${item.name}`}
+                        className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#C8102E] hover:bg-[#D32F2F] text-white flex items-center justify-center shadow-warm active:scale-90 transition-all cursor-pointer"
+                      >
+                        <Plus className="w-5 h-5" />
+                      </button>
+                    </div>
                   ) : (
                     <span className="text-xs font-bold text-[#C8102E] bg-[#FDEBEC] px-2.5 py-1 rounded-full">
                       Sold out

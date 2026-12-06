@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   ArrowLeft,
-  CheckCircle2,
   ChevronRight,
   Clock,
   CreditCard,
@@ -16,7 +15,6 @@ import {
   Tag,
   Truck,
   User,
-  UtensilsCrossed,
   X,
 } from 'lucide-react';
 import { ORDER_STEPS, PAYMENT_METHODS } from '../data/mockData';
@@ -51,15 +49,33 @@ export const TrackOrderView: React.FC = () => {
 
   const stepIdx = ORDER_STEPS.indexOf(activeOrder.status);
   const statusCopy = [
-    { title: 'Order received', desc: 'Your order is queued for our kitchen crew.' },
-    { title: 'Preparing in kitchen', desc: 'Hand-breading and frying your batch fresh.' },
-    { title: 'On the way', desc: 'Hot & crispy courier is heading to your door.' },
-    { title: 'Delivered', desc: 'Enjoy your RedBucket meal!' },
+    {
+      subtitle: 'Your order is confirmed and queued in kitchen',
+      footer: 'Your order is confirmed and queued for prep.',
+      eta: '30–40 min',
+    },
+    {
+      subtitle: 'Your chicken batch is frying fresh right now',
+      footer: 'Your order is confirmed and preparing fresh.',
+      eta: '20–30 min',
+    },
+    {
+      subtitle: 'Your package is on the way',
+      footer: 'Your order is confirmed and in transit.',
+      eta: '10–15 min',
+    },
+    {
+      subtitle: 'Your RedBucket meal has arrived',
+      footer: 'Order delivered — enjoy every crispy bite!',
+      eta: 'Delivered',
+    },
   ][stepIdx];
 
+  const trackingCode = `RB-${activeOrder.id}-8492`;
+
   return (
-    <div className="max-w-2xl mx-auto px-4 py-6 pb-28 min-[860px]:pb-12">
-      <div className="flex items-center justify-between mb-6">
+    <div className="max-w-lg mx-auto px-4 py-6 pb-28 min-[860px]:pb-14">
+      <div className="flex items-center justify-between mb-5">
         <button
           type="button"
           onClick={() => navigate('home')}
@@ -68,7 +84,9 @@ export const TrackOrderView: React.FC = () => {
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <h1 className="text-lg font-bold text-[#1A1A1A]">Order Tracking</h1>
+        <span className="text-xs font-bold uppercase tracking-wider text-[#6E6A65]">
+          Live Tracker
+        </span>
         <button
           type="button"
           onClick={() => navigate(erpUser ? 'erp' : 'login')}
@@ -98,66 +116,59 @@ export const TrackOrderView: React.FC = () => {
         </div>
       )}
 
-      {/* Vector Status Card */}
-      <div className="bg-white rounded-3xl p-6 shadow-warm border border-[#EFE3D6] mb-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-          <div className="flex items-center gap-3">
-            <VectorTicketIllustration status={activeOrder.status} />
-            <div>
-              <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#FFF1E0] text-[#B45309] text-xs font-bold">
-                <Clock className="w-3.5 h-3.5" />
-                {statusCopy.title}
-              </span>
-              <div className="text-xs font-semibold text-[#6E6A65] mt-1 tabular-nums">
-                Order #{activeOrder.id} · {activeOrder.placedAt}
-              </div>
-            </div>
+      {/* Clean Centered Order Status Card matching reference mockup */}
+      <div className="bg-white rounded-[32px] p-6 sm:p-8 shadow-warm border border-[#EFE3D6]">
+        {/* Hero Courier Scooter Vector Illustration */}
+        <div className="flex flex-col items-center text-center mb-6">
+          <div className="relative w-28 h-28 mb-4 flex items-center justify-center">
+            <svg viewBox="0 0 120 120" className="w-full h-full" aria-hidden="true">
+              <defs>
+                <radialGradient id="courierHalo" cx="50%" cy="45%" r="50%">
+                  <stop offset="0%" stopColor="#D1FAE5" />
+                  <stop offset="100%" stopColor="#A7F3D0" stopOpacity="0.65" />
+                </radialGradient>
+              </defs>
+              <circle cx="60" cy="54" r="46" fill="url(#courierHalo)" />
+              {/* Scooter wheels */}
+              <circle cx="38" cy="91" r="10" fill="#1F2937" />
+              <circle cx="38" cy="91" r="4.5" fill="#E5E7EB" />
+              <circle cx="80" cy="91" r="10" fill="#1F2937" />
+              <circle cx="80" cy="91" r="4.5" fill="#E5E7EB" />
+              {/* Scooter body */}
+              <path
+                d="M32 84 C32 74 44 72 52 76 L68 76 L72 58 L84 58 L87 78 C92 80 94 86 90 88 L35 88 Z"
+                fill="#F59E0B"
+              />
+              <path d="M56 72 L70 72 L72 62 L58 62 Z" fill="#1F2937" rx="3" />
+              {/* Delivery Box */}
+              <rect x="24" y="48" width="26" height="24" rx="5" fill="#C8102E" />
+              <circle cx="37" cy="60" r="6" fill="#FDE68A" />
+              <path d="M34.5 60l1.8 1.8 3.2-3.3" stroke="#C8102E" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+              {/* Rider torso & legs */}
+              <path d="M56 68 L62 84 L54 86 L49 69 Z" fill="#2563EB" />
+              <path d="M51 44 C56 42 64 46 66 56 L66 68 L52 68 Z" fill="#C8102E" />
+              <path d="M62 50 L75 56" stroke="#C8102E" strokeWidth="5.5" strokeLinecap="round" />
+              {/* Rider head & crimson helmet */}
+              <circle cx="61" cy="34" r="9.5" fill="#FDE68A" />
+              <path d="M51 34 C51 24 71 24 71 34 Z" fill="#C8102E" />
+              <rect x="61" y="31" width="11" height="3" rx="1.5" fill="#1F2937" />
+              <path d="M55 37 C58 41 64 41 67 37" fill="#93C5FD" />
+            </svg>
           </div>
-          <VectorChannelBadge channel={activeOrder.channel} />
-        </div>
-        <p className="text-sm text-[#6E6A65] mb-5">{statusCopy.desc}</p>
 
-        <div className="mb-5">
-          <VectorOrderPipeline status={activeOrder.status} />
+          <h1 className="text-2xl font-bold text-[#1A1A1A] tracking-tight">Order Status</h1>
+          <p className="text-sm text-[#6E6A65] mt-1">{statusCopy.subtitle}</p>
         </div>
 
-        {/* Visual Stepper */}
-        <div className="grid grid-cols-3 gap-2 items-center text-center">
-          {[
-            { icon: UtensilsCrossed, label: 'Kitchen Prep', active: stepIdx >= 0 },
-            { icon: Truck, label: 'On the Way', active: stepIdx >= 2 },
-            { icon: CheckCircle2, label: 'Delivered', active: stepIdx >= 3 },
-          ].map((st) => (
-            <div key={st.label} className="flex flex-col items-center gap-2">
+        {/* Compact Rounded Item Summary Pills */}
+        <div className="space-y-2.5 mb-6">
+          {activeOrder.lines && activeOrder.lines.length > 0 ? (
+            activeOrder.lines.map((line, i) => (
               <div
-                className={`w-12 h-12 rounded-full flex items-center justify-center border transition-colors ${
-                  st.active
-                    ? 'bg-[#C8102E] border-[#C8102E] text-white shadow-warm'
-                    : 'bg-[#FAF6F0] border-[#EFE3D6] text-[#6E6A65]'
-                }`}
+                key={i}
+                className="flex items-center gap-3.5 rounded-2xl bg-[#F6F5F3] px-3.5 py-3 border border-[#EFE3D6]/70"
               >
-                <st.icon className="w-5 h-5" />
-              </div>
-              <span
-                className={`text-xs font-semibold ${
-                  st.active ? 'text-[#1A1A1A]' : 'text-[#6E6A65]'
-                }`}
-              >
-                {st.label}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Order Details */}
-      <div className="bg-white rounded-3xl p-5 shadow-warm border border-[#EFE3D6] mb-5">
-        <h2 className="text-sm font-bold text-[#1A1A1A] mb-3">Order Details</h2>
-        {activeOrder.lines ? (
-          <div className="divide-y divide-[#EFE3D6]">
-            {activeOrder.lines.map((line, i) => (
-              <div key={i} className="py-3 flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl overflow-hidden bg-[#FFF8F1] shrink-0">
+                <div className="w-12 h-12 rounded-xl overflow-hidden bg-white shrink-0 shadow-xs">
                   <FoodVisual
                     image={line.image}
                     visualKind={line.visualKind}
@@ -165,60 +176,93 @@ export const TrackOrderView: React.FC = () => {
                   />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-sm font-bold text-[#1A1A1A] truncate">
-                    {line.quantity}× {line.name}
+                  <div className="text-[11px] font-medium text-[#6E6A65]">
+                    {line.quantity}× Item
                   </div>
+                  <div className="text-sm font-bold text-[#1A1A1A] truncate">{line.name}</div>
                   {line.customization && (
-                    <div className="text-xs text-[#6E6A65]">{line.customization}</div>
+                    <div className="text-[11px] text-[#6E6A65] truncate">
+                      Spice / Add-ons: <span className="font-semibold text-[#1A1A1A]">{line.customization}</span>
+                    </div>
                   )}
                 </div>
-                <div className="text-sm font-bold tabular-nums">
+                <div className="text-base font-bold text-[#1A1A1A] tabular-nums shrink-0">
                   ${(line.unitPrice * line.quantity).toFixed(2)}
                 </div>
               </div>
-            ))}
+            ))
+          ) : (
+            <div className="flex items-center gap-3.5 rounded-2xl bg-[#F6F5F3] px-3.5 py-3 border border-[#EFE3D6]/70">
+              <VectorTicketIllustration status={activeOrder.status} />
+              <div className="flex-1 min-w-0">
+                <div className="text-[11px] font-medium text-[#6E6A65]">{activeOrder.channel}</div>
+                <div className="text-sm font-bold text-[#1A1A1A] truncate">
+                  {activeOrder.itemsSummary}
+                </div>
+              </div>
+              <div className="text-base font-bold text-[#1A1A1A] tabular-nums shrink-0">
+                ${activeOrder.total.toFixed(2)}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Order Summary Header + Hairline Divider */}
+        <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#E7E2DA]">
+          <h2 className="text-base font-bold text-[#1A1A1A]">Order Summary</h2>
+          <VectorChannelBadge channel={activeOrder.channel} />
+        </div>
+
+        {/* Two-Column Key-Value Summary Rows */}
+        <dl className="space-y-3 text-sm mb-6">
+          <div className="flex items-center justify-between gap-4">
+            <dt className="text-[#6E6A65]">Order ID</dt>
+            <dd className="font-semibold text-[#1A1A1A] font-mono-num">#{activeOrder.id}</dd>
           </div>
-        ) : (
-          <div className="flex items-center justify-between py-2 text-sm">
-            <span className="font-medium text-[#1A1A1A]">{activeOrder.itemsSummary}</span>
-            <span className="font-bold tabular-nums">${activeOrder.total.toFixed(2)}</span>
+          <div className="flex items-center justify-between gap-4">
+            <dt className="text-[#6E6A65]">Shipping Address</dt>
+            <dd className="font-semibold text-[#1A1A1A] text-right">25 Maple Street, Springfield</dd>
           </div>
-        )}
-        <div className="pt-3 mt-2 border-t border-[#EFE3D6] flex items-center justify-between text-sm font-bold tabular-nums">
-          <span>Total Paid ({activeOrder.paymentMethod})</span>
-          <span className="text-[#C8102E]">${activeOrder.total.toFixed(2)}</span>
+          <div className="flex items-center justify-between gap-4">
+            <dt className="text-[#6E6A65]">Tracking ID</dt>
+            <dd className="font-semibold text-[#1A1A1A] font-mono-num">{trackingCode}</dd>
+          </div>
+          <div className="flex items-center justify-between gap-4">
+            <dt className="text-[#6E6A65]">Est. Delivery Time</dt>
+            <dd className="font-semibold text-[#1A1A1A] tabular-nums">
+              {activeOrder.placedAt} · {statusCopy.eta}
+            </dd>
+          </div>
+          <div className="flex items-center justify-between gap-4 pt-2 border-t border-dashed border-[#EFE3D6]">
+            <dt className="text-[#6E6A65]">Total ({activeOrder.paymentMethod})</dt>
+            <dd className="font-bold text-[#C8102E] tabular-nums">
+              ${activeOrder.total.toFixed(2)}
+            </dd>
+          </div>
+        </dl>
+
+        {/* Synced Progress Pipeline */}
+        <div className="mb-6">
+          <VectorOrderPipeline status={activeOrder.status} />
+        </div>
+
+        {/* Centered Pill Action CTA + Confirmation Caption */}
+        <div className="flex flex-col items-center text-center">
+          <button
+            type="button"
+            onClick={() =>
+              showToast(`Order #${activeOrder.id}: ${activeOrder.status} (${statusCopy.eta})`)
+            }
+            className="px-10 h-12 rounded-full bg-[#1A1A1A] hover:bg-[#C8102E] text-white font-bold text-sm shadow-warm transition-colors cursor-pointer"
+          >
+            Track Order
+          </button>
+          <p className="text-xs font-medium text-[#1E8E4E] mt-3">{statusCopy.footer}</p>
         </div>
       </div>
 
-      {/* Address & ETA */}
-      <div className="bg-white rounded-3xl p-5 shadow-warm border border-[#EFE3D6] mb-5 flex items-start justify-between gap-4">
-        <div>
-          <div className="text-xs font-bold uppercase tracking-wider text-[#6E6A65] mb-1">
-            Deliver To
-          </div>
-          <div className="text-sm font-semibold text-[#1A1A1A]">
-            25 Maple Street, Springfield 12345
-          </div>
-        </div>
-        <div className="text-right">
-          <div className="text-xs font-bold uppercase tracking-wider text-[#6E6A65] mb-1">
-            Estimated Time
-          </div>
-          <div className="text-sm font-bold text-[#1E8E4E]">
-            {stepIdx >= 3 ? 'Arrived' : '25–35 min'}
-          </div>
-        </div>
-      </div>
-
-      <button
-        type="button"
-        onClick={() => showToast('Live courier map preview active')}
-        className="w-full h-12 rounded-xl bg-[#C8102E] hover:bg-[#D32F2F] text-white font-bold text-sm cursor-pointer"
-      >
-        Watch Live on Map
-      </button>
-      <p className="text-xs text-[#6E6A65] text-center mt-3">
-        Status updates in real time whenever staff advance this order in the RedBucket ERP KDS.
+      <p className="text-xs text-[#6E6A65] text-center mt-4">
+        Status updates automatically whenever staff advance this order in the RedBucket ERP KDS.
       </p>
     </div>
   );

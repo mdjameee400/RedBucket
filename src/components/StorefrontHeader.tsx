@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Bell, Menu, ShoppingBag, ShieldCheck } from 'lucide-react';
 import { useRedBucket } from '../context/RedBucketContext';
 
@@ -13,6 +13,15 @@ export const StorefrontHeader: React.FC = () => {
     erpUser,
   } = useRedBucket();
 
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const activeQueueCount = orders.filter(
     (o) => o.status === 'Pending' || o.status === 'Preparing'
   ).length;
@@ -25,9 +34,15 @@ export const StorefrontHeader: React.FC = () => {
   };
 
   return (
-    <header className="w-full">
+    <header className="w-full min-[860px]:sticky min-[860px]:top-0 z-40">
       {/* Desktop & Laptop 3-Zone Top Bar */}
-      <div className="hidden min-[860px]:block sticky top-0 z-30 bg-[#FAF6F0]/95 backdrop-blur-md border-b border-[#EFE3D6]">
+      <div
+        className={`hidden min-[860px]:block transition-all duration-200 border-b ${
+          scrolled
+            ? 'bg-[#FAF6F0]/95 backdrop-blur-md border-[#E5D5C3] shadow-warm'
+            : 'bg-[#FAF6F0]/90 backdrop-blur-sm border-[#EFE3D6]'
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-6 lg:px-8 h-[72px] flex items-center justify-between gap-6 lg:gap-8">
           {/* Zone 1: Single Brand Wordmark */}
           <button
@@ -129,13 +144,10 @@ export const StorefrontHeader: React.FC = () => {
           </button>
 
           <div className="flex-1 min-w-0">
-            <div className="text-xs font-medium text-[#1A1A1A] truncate">
-              Hello, Chicken Lover! <span aria-hidden="true">👋</span>
-            </div>
-            <div className="font-display italic text-[28px] leading-none text-[#C8102E] tracking-wide">
+            <div className="font-display italic text-[30px] leading-none text-[#C8102E] tracking-wide">
               RedBucket
             </div>
-            <div className="text-[11px] text-[#6E6A65] truncate">
+            <div className="text-[11px] text-[#6E6A65] truncate mt-0.5">
               Hot, crispy &amp; made fresh always.
             </div>
           </div>
