@@ -3,15 +3,31 @@ import App from './App.tsx';
 import './index.css';
 
 if (typeof window !== 'undefined') {
-  const isExtensionError = (detail: unknown): boolean => {
-    const text =
-      detail instanceof Error
-        ? `${detail.message} ${detail.stack ?? ''}`
-        : String(detail ?? '');
-    return (
-      text.includes('chrome-extension://') ||
-      text.includes('moz-extension://') ||
-      text.includes('Failed to connect to MetaMask')
+  const isExtensionError = (detail: unknown, filename?: string): boolean => {
+    if (
+      filename &&
+      /^(chrome|moz|safari-web|ms-browser)-extension:\/\//i.test(filename)
+    ) {
+      return true;
+    }
+    let text = '';
+    if (typeof detail === 'string') {
+      text = detail;
+    } else if (detail && typeof detail === 'object') {
+      const obj = detail as { message?: unknown; stack?: unknown; name?: unknown };
+      text = [obj.name, obj.message, obj.stack].filter(Boolean).join(' ');
+      if (!text) {
+        try {
+          text = JSON.stringify(detail);
+        } catch {
+          text = String(detail);
+        }
+      }
+    } else {
+      text = String(detail ?? '');
+    }
+    return /chrome-extension:\/\/|moz-extension:\/\/|safari-web-extension:\/\/|Failed to connect to MetaMask/i.test(
+      text
     );
   };
 
@@ -29,12 +45,7 @@ if (typeof window !== 'undefined') {
   window.addEventListener(
     'error',
     (event) => {
-      if (
-        (event.filename &&
-          (event.filename.startsWith('chrome-extension://') ||
-            event.filename.startsWith('moz-extension://'))) ||
-        isExtensionError(event.error ?? event.message)
-      ) {
+      if (isExtensionError(event.error ?? event.message, event.filename)) {
         event.preventDefault();
         event.stopImmediatePropagation();
       }

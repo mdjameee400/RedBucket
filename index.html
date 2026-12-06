@@ -4,6 +4,40 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>RedBucket — Food Ordering &amp; ERP Portal</title>
+    <script>
+      (function () {
+        var isExt = function (val, file) {
+          if (file && /^(chrome|moz|safari-web|ms-browser)-extension:\/\//i.test(file)) {
+            return true;
+          }
+          if (!val) return false;
+          var text = '';
+          if (typeof val === 'string') {
+            text = val;
+          } else if (typeof val === 'object') {
+            text = [val.message, val.stack, val.reason, val.name].filter(Boolean).join(' ');
+            if (!text) {
+              try { text = JSON.stringify(val); } catch (e) { text = String(val); }
+            }
+          } else {
+            text = String(val);
+          }
+          return /chrome-extension:\/\/|moz-extension:\/\/|safari-web-extension:\/\/|Failed to connect to MetaMask/i.test(text);
+        };
+        window.addEventListener('unhandledrejection', function (e) {
+          if (isExt(e.reason)) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+          }
+        }, true);
+        window.addEventListener('error', function (e) {
+          if (isExt(e.error || e.message, e.filename)) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+          }
+        }, true);
+      })();
+    </script>
     <meta
       name="description"
       content="RedBucket — Crispy, juicy, irresistible fried chicken ordering storefront and full restaurant ERP portal."

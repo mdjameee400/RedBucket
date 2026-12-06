@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Bell, Menu, ShoppingBag, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Bell, LogIn, Menu, ShoppingBag, ShieldCheck } from 'lucide-react';
 import { useRedBucket } from '../context/RedBucketContext';
 
 export const StorefrontHeader: React.FC = () => {
@@ -114,14 +114,23 @@ export const StorefrontHeader: React.FC = () => {
               )}
             </button>
 
-            <button
-              type="button"
-              onClick={() => navigate(erpUser ? 'erp' : 'login')}
-              className="min-h-[42px] px-4 py-2 rounded-xl bg-[#C8102E] hover:bg-[#D32F2F] text-white text-sm font-semibold flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <ShieldCheck className="w-4 h-4" />
-              <span>{erpUser ? 'Open ERP' : 'Staff / ERP Login'}</span>
-            </button>
+            <div className="drop-shadow-[0_4px_10px_rgba(200,16,46,0.18)] shrink-0">
+              <button
+                type="button"
+                onClick={() => navigate(erpUser ? 'erp' : 'login')}
+                className="group min-h-[42px] pl-3.5 pr-3 py-2 bg-[#1A1A1A] hover:bg-[#C8102E] text-white text-sm font-semibold flex items-center gap-2.5 transition-colors duration-200 whitespace-nowrap cursor-pointer [clip-path:polygon(10px_0,100%_0,100%_calc(100%-10px),calc(100%-10px)_100%,0_100%,0_10px)]"
+              >
+                <span className="w-5 h-5 bg-[#C8102E] group-hover:bg-[#F59E0B] group-hover:text-[#1A1A1A] text-white flex items-center justify-center transition-colors [clip-path:polygon(4px_0,100%_0,100%_calc(100%-4px),calc(100%-4px)_100%,0_100%,0_4px)]">
+                  {erpUser ? (
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                  ) : (
+                    <LogIn className="w-3.5 h-3.5" />
+                  )}
+                </span>
+                <span>{erpUser ? 'Open ERP' : 'Login'}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#F59E0B] group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -129,13 +138,23 @@ export const StorefrontHeader: React.FC = () => {
       {/* Mobile & Tablet Top App Header */}
       <div className="min-[860px]:hidden px-3.5 sm:px-6 pt-3 pb-1 max-w-3xl mx-auto">
         <div className="flex justify-end mb-2">
-          <button
-            type="button"
-            onClick={() => navigate(erpUser ? 'erp' : 'login')}
-            className="px-3.5 py-1.5 rounded-full bg-white border border-[#C8102E] text-[#C8102E] text-xs font-bold hover:bg-[#FDEBEC] transition-colors whitespace-nowrap cursor-pointer"
-          >
-            {erpUser ? 'ERP Portal' : 'Staff / ERP Login'}
-          </button>
+          <div className="drop-shadow-[0_4px_10px_rgba(26,26,26,0.16)]">
+            <button
+              type="button"
+              onClick={() => navigate(erpUser ? 'erp' : 'login')}
+              className="group inline-flex items-center gap-2 pl-2.5 pr-3 py-1.5 bg-[#1A1A1A] hover:bg-[#C8102E] text-white text-xs font-bold tracking-wide transition-all duration-200 active:scale-95 whitespace-nowrap cursor-pointer [clip-path:polygon(8px_0,100%_0,100%_calc(100%-8px),calc(100%-8px)_100%,0_100%,0_8px)]"
+            >
+              <span className="w-4 h-4 bg-[#C8102E] group-hover:bg-[#F59E0B] group-hover:text-[#1A1A1A] text-white flex items-center justify-center transition-colors [clip-path:polygon(3px_0,100%_0,100%_calc(100%-3px),calc(100%-3px)_100%,0_100%,0_3px)]">
+                {erpUser ? (
+                  <ShieldCheck className="w-2.5 h-2.5" />
+                ) : (
+                  <LogIn className="w-2.5 h-2.5" />
+                )}
+              </span>
+              <span>{erpUser ? 'ERP Portal' : 'Login'}</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#F59E0B] group-hover:text-white transition-colors" />
+            </button>
+          </div>
         </div>
 
         <div className="flex items-center gap-2 min-[380px]:gap-3">
